@@ -50,7 +50,7 @@ export async function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton render={<Link href={"/help"} />} >
-                        <span>Help</span>
+                        Help
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
