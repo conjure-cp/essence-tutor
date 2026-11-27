@@ -6,9 +6,9 @@ import { SearchIcon } from "lucide-react"
 import { SidebarInput, SidebarMenu,SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 
 export type SearchEntry = {
-    chapterUrlFriendly: string
+    chapterSlug: string
     chapterTitle: string
-    lessonUrlFriendly: string
+    lessonSlug: string
     lessonTitle: string
     content: string
 }
@@ -84,12 +84,12 @@ export function ChapterSearch({ entries }: { entries: SearchEntry[] }) {
           )}
 
           {results.map((r) => (
-            <SidebarMenuItem key={`${r.chapterUrlFriendly}/${r.lessonUrlFriendly}`}>
+            <SidebarMenuItem key={`${r.chapterSlug}/${r.lessonSlug}`}>
               <SidebarMenuButton
                 className="h-auto flex-col items-start gap-0.5 whitespace-normal py-1.5"
                 render={
                   <Link
-                    href={`/?chapter=${r.chapterUrlFriendly}&lesson=${r.lessonUrlFriendly}`}
+                    href={`/?chapter=${r.chapterSlug}&lesson=${r.lessonSlug}`}
                     onClick={() => setQuery("")}
                   />
                 }

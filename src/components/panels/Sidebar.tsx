@@ -18,15 +18,15 @@ export async function AppSidebar() {
     const chapters = await getChapters();
 
     const items = chapters.map((c) => ({
-        urlFriendly: c.urlFriendly,
+        slug: c.slug,
         title: c.title,
-        lessons: c.lessons.map((l) => ({ urlFriendly: l.urlFriendly, title: l.title })),
+        lessons: c.lessons.map((l) => ({ slug: l.slug, title: l.title })),
     }))
 
     const searchEntries = chapters.flatMap((c) => c.lessons.map((l) => ({
-        chapterUrlFriendly: c.urlFriendly,
+        chapterSlug: c.slug,
         chapterTitle: c.title,
-        lessonUrlFriendly: l.urlFriendly,
+        lessonSlug: l.slug,
         lessonTitle: l.title,
         content: l.value,
     })))
@@ -40,9 +40,6 @@ export async function AppSidebar() {
 
             <SidebarGroup className="overflow-x-hidden">
                 <SidebarGroupContent> 
-                    <SidebarMenu>
-                        <span className="text-lg">Chapters</span>
-                    </SidebarMenu>
                     <SidebarMenu>
                         <ChapterMenu chapters={items} />
                     </SidebarMenu>

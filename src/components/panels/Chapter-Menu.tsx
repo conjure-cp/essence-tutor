@@ -2,30 +2,16 @@
 
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import {
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-} from "@/components/ui/sidebar"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from "@/components/ui/sidebar"
 
-type ChapterItem = {
-  urlFriendly: string
-  title: string
-  lessons: { urlFriendly: string; title: string }[]
-}
+import { Chapter as ChapterItem } from '@/lib/content'
 
 export function ChapterMenu({ chapters }: { chapters: ChapterItem[] }) {
   return (
     <>
       {chapters.map((c) => (
-        <Collapsible key={c.urlFriendly}>
+        <Collapsible key={c.slug}>
           <SidebarMenuItem>
             <CollapsibleTrigger render={<SidebarMenuButton />}>
               <span className="whitespace-normal break-words">{c.title}</span>
@@ -35,9 +21,9 @@ export function ChapterMenu({ chapters }: { chapters: ChapterItem[] }) {
             <CollapsibleContent>
               <SidebarMenuSub>
                 {c.lessons.map((l) => (
-                  <SidebarMenuSubItem key={l.urlFriendly}>
+                  <SidebarMenuSubItem key={l.slug}>
                     <SidebarMenuSubButton
-                      render={<Link href={`/?chapter=${c.urlFriendly}&lesson=${l.urlFriendly}`} />}
+                      render={<Link href={`/?chapter=${c.slug}&lesson=${l.slug}`} />}
                     >
                       <span>{l.title}</span>
                     </SidebarMenuSubButton>
