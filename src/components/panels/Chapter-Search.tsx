@@ -1,9 +1,17 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import Link from "next/link"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
 import { SearchIcon } from "lucide-react"
-import { SidebarInput, SidebarMenu,SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
+import { Button } from "@/components/ui/button"
+import {
+    Command,
+    CommandDialog,
+    CommandGroup,
+    CommandInput,
+    CommandItem,
+    CommandList,
+} from "@/components/ui/command"
 
 export type SearchEntry = {
     chapterSlug: string
@@ -15,7 +23,7 @@ export type SearchEntry = {
 
 type Result = SearchEntry & { snippet: string | null }
 
-const MAX_RESULTS = 8
+const MAX_RESULTS = 10
 
 // about 80 characters of text around the first match in the content
 function makeSnippet(content: string, q: string): string | null {
@@ -32,82 +40,114 @@ function Highlight({ text, query }: { text: string; query: string }) {
     if (i === -1) return <>{text}</>
     return (
         <>
-        {text.slice(0, i)}
-        <mark className="rounded-sm bg-yellow-300/40 text-inherit">
-            {text.slice(i, i + query.length)}
-        </mark>
-        {text.slice(i + query.length)}
+            {text.slice(0, i)}
+            <mark className="rounded-sm bg-yellow-300/40 text-inherit">
+                {text.slice(i, i + query.length)}
+            </mark>
+            {text.slice(i + query.length)}
         </>
     )
 }
 
 export function ChapterSearch({ entries }: { entries: SearchEntry[] }) {
-  const [query, setQuery] = useState("")
-  const q = query.trim().toLowerCase()
+    const router = useRouter()
+    const [open, setOpen] = useState(false)
+    const [query, setQuery] = useState("")
+    const q = query.trim().toLowerCase()
 
-  const results = useMemo<Result[]>(() => {
-    if (!q) return []
-    return entries
-    .filter(
-        (e) =>
-            e.lessonTitle.toLowerCase().includes(q) ||
-            e.chapterTitle.toLowerCase().includes(q) ||
-            e.content.toLowerCase().includes(q)
-        )
-      .map((e) => ({ ...e, snippet: makeSnippet(e.content, q) }))
-      // title matches first, then content
-      .sort(
-        (a, b) =>
-          Number(b.lessonTitle.toLowerCase().includes(q)) -
-          Number(a.lessonTitle.toLowerCase().includes(q))
-      )
-      .slice(0, MAX_RESULTS)
-  }, [entries, q])
+    // Ctrl/Cmd + K opens and closes the dialog
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault()
+                setOpen((o) => !o)
+            }
+        }
+        document.addEventListener("keydown", onKey)
+        return () => document.removeEventListener("keydown", onKey)
+    }, [])
 
-  return (
-    <div className="space-y-2">
-      <div className="relative">
-        <SidebarInput
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search lessons..."
-          aria-label="Search lessons"
-          className="pl-8"
-        />
-        <SearchIcon className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 select-none opacity-50" />
-      </div>
+    const results = useMemo<Result[]>(() => {
+        if (!q) return []
+        return entries
+            .filter(
+                (e) =>
+                    e.lessonTitle.toLowerCase().includes(q) ||
+                    e.chapterTitle.toLowerCase().includes(q) ||
+                    e.content.toLowerCase().includes(q)
+            )
+            .map((e) => ({ ...e, snippet: makeSnippet(e.content, q) }))
+            // title matches first, then content
+            .sort(
+                (a, b) =>
+                    Number(b.lessonTitle.toLowerCase().includes(q)) -
+                    Number(a.lessonTitle.toLowerCase().includes(q))
+            )
+            .slice(0, MAX_RESULTS)
+    }, [entries, q])
 
-      {q && (
-        <SidebarMenu>
-          {results.length === 0 && (
-            <p className="px-2 py-1 text-sm text-muted-foreground">No results</p>
-          )}
+    const go = (r: Result) => {
+        setOpen(false)
+        setQuery("")
+        router.push(`/?chapter=${r.chapterSlug}&lesson=${r.lessonSlug}`)
+    }
 
-          {results.map((r) => (
-            <SidebarMenuItem key={`${r.chapterSlug}/${r.lessonSlug}`}>
-              <SidebarMenuButton
-                className="h-auto flex-col items-start gap-0.5 whitespace-normal py-1.5"
-                render={
-                  <Link
-                    href={`/?chapter=${r.chapterSlug}&lesson=${r.lessonSlug}`}
-                    onClick={() => setQuery("")}
-                  />
-                }
-              >
-                <span className="font-medium">
-                  <Highlight text={r.lessonTitle} query={q} />
-                </span>
-                <span className="text-xs text-muted-foreground">{r.chapterTitle}</span>
-                {r.snippet && (
-                  <span className="text-xs text-muted-foreground">
-                    <Highlight text={r.snippet} query={q} />
-                  </span>
-                )}
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      )}
-    </div>
-  )
+    return (
+        <>
+            <Button
+                variant="outline"
+                className="w-full justify-start gap-2"
+                onClick={() => setOpen(true)}
+                aria-label="Open search"
+            >
+                <SearchIcon />
+                <span>Search lessons!</span>
+            </Button>
+
+            <CommandDialog
+                open={open}
+                onOpenChange={setOpen}
+                title="Search lessons"
+                description="Search lesson titles and content"
+            >
+                <Command shouldFilter={false}>
+                    <CommandInput
+                        placeholder="Search titles and content..."
+                        value={query}
+                        onValueChange={setQuery}
+                    />
+                    <CommandList>
+                        {q && results.length === 0 && (
+                            <p className="py-6 text-center text-sm">No results found.</p>
+                        )}
+
+                        {results.length > 0 && (
+                            <CommandGroup heading="Lessons">
+                                {results.map((r) => (
+                                    <CommandItem
+                                        key={`${r.chapterSlug}/${r.lessonSlug}`}
+                                        value={`${r.chapterSlug}/${r.lessonSlug}`}
+                                        onSelect={() => go(r)}
+                                        className="flex-col items-start gap-0.5"
+                                    >
+                                        <span className="font-medium">
+                                            <Highlight text={r.lessonTitle} query={q} />
+                                        </span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {r.chapterTitle}
+                                        </span>
+                                        {r.snippet && (
+                                            <span className="text-xs text-muted-foreground">
+                                                <Highlight text={r.snippet} query={q} />
+                                            </span>
+                                        )}
+                                    </CommandItem>
+                                ))}
+                            </CommandGroup>
+                        )}
+                    </CommandList>
+                </Command>
+            </CommandDialog>
+        </>
+    )
 }

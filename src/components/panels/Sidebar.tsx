@@ -14,6 +14,8 @@ import { getChapters } from "@/lib/content"
 import { ChapterMenu } from "./Chapter-Menu"
 import { ChapterSearch } from "./Chapter-Search"
 
+import { Suspense } from "react"
+
 export async function AppSidebar() {
     const chapters = await getChapters();
 
@@ -41,10 +43,12 @@ export async function AppSidebar() {
             <SidebarGroup className="overflow-x-hidden">
                 <SidebarGroupContent> 
                     <SidebarMenu>
-                        <ChapterMenu chapters={items} />
+                        <Suspense fallback={null}>
+                            <ChapterMenu chapters={items} />
+                        </Suspense>
                     </SidebarMenu>
                 </SidebarGroupContent>
-                </SidebarGroup>
+            </SidebarGroup>
 
             <SidebarFooter>
                 <SidebarMenu>
