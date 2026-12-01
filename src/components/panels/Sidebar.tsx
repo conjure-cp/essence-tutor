@@ -19,12 +19,6 @@ import { Suspense } from "react"
 export async function AppSidebar() {
     const chapters = await getChapters();
 
-    const items = chapters.map((c) => ({
-        slug: c.slug,
-        title: c.title,
-        lessons: c.lessons.map((l) => ({ slug: l.slug, title: l.title })),
-    }))
-
     const searchEntries = chapters.flatMap((c) => c.lessons.map((l) => ({
         chapterSlug: c.slug,
         chapterTitle: c.title,
@@ -44,7 +38,7 @@ export async function AppSidebar() {
                 <SidebarGroupContent> 
                     <SidebarMenu>
                         <Suspense fallback={null}>
-                            <ChapterMenu chapters={items} />
+                            <ChapterMenu chapters={chapters} />
                         </Suspense>
                     </SidebarMenu>
                 </SidebarGroupContent>
