@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { SearchIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,7 @@ import {
     CommandItem,
     CommandList,
 } from "@/components/ui/command"
+import { useShortcut } from "@/hooks/use-shortcut"
 
 export type SearchEntry = {
     chapterSlug: string
@@ -55,17 +56,8 @@ export function ChapterSearch({ entries }: { entries: SearchEntry[] }) {
     const [query, setQuery] = useState("")
     const q = query.trim().toLowerCase()
 
-    // Ctrl/Cmd + K opens and closes the dialog
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault()
-                setOpen((o) => !o)
-            }
-        }
-        document.addEventListener("keydown", onKey)
-        return () => document.removeEventListener("keydown", onKey)
-    }, [])
+    const toggle = useCallback(() => setOpen((o) => !o), [])
+    useShortcut("k", toggle)
 
     const results = useMemo<Result[]>(() => {
         if (!q) return []
