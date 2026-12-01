@@ -127,20 +127,31 @@ const lessonHref = (t: NavTarget) => `/?chapter=${t.chapter}&lesson=${t.lesson}`
 
 const LessonNav = ({ prev, next }: { prev?: NavTarget; next?: NavTarget }) => {
     return (
-        <div className="mx-10 mb-10 flex items-center justify-between gap-4 border-t pt-6">
+        <div className="mx-6 mb-6 grid grid-cols-2 gap-4 border-t pt-6">
             {prev ? (
-                <Button variant="outline" nativeButton={false} render={<Link href={lessonHref(prev)} />}>
-                    <ChevronLeft />
-                    <span className="max-w-40 truncate">{prev.title}</span>
+                <Button
+                    variant="outline"
+                    className="min-w-0 max-w-full justify-self-start"
+                    title={prev.title}
+                    nativeButton={false}
+                    render={<Link href={lessonHref(prev)} />}
+                >
+                    <ChevronLeft className="shrink-0" />
+                    <span className="truncate">{prev.title}</span>
                 </Button>
             ) : (
                 <span />
             )}
 
             {next ? (
-                <Button nativeButton={false} render={<Link href={lessonHref(next)} />}>
-                    <span className="max-w-40 truncate">{next.title}</span>
-                    <ChevronRight />
+                <Button
+                    className="min-w-0 max-w-full justify-self-end"
+                    title={next.title}
+                    nativeButton={false}
+                    render={<Link href={lessonHref(next)} />}
+                >
+                    <span className="truncate">{next.title}</span>
+                    <ChevronRight className="shrink-0" />
                 </Button>
             ) : (
                 <span />
