@@ -1,14 +1,21 @@
 import {LessonPanel} from "@/components/views/Lesson"
 import {getChapters} from "@/lib/content";
 import { Suspense } from "react";
+import Homepage from "@/components/home/Homepage";
+import DisplayForHomepage from "@/components/home/DisplayForHomepage";
 
 export default async function Home() {
   const chapters = await getChapters();
   
   return (
-    <Suspense fallback="loading...">
-      <LessonPanel chapters={chapters} />
-    </Suspense>
+    <main>
+      <Suspense fallback="loading...">
+        <DisplayForHomepage>
+          <Homepage></Homepage>
+        </DisplayForHomepage>
+        <LessonPanel chapters={chapters} />
+      </Suspense>
+    </main>
   )
 }
 
