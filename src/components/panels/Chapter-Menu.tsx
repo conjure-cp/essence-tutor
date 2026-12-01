@@ -17,9 +17,9 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
 
-import { Chapter as ChapterItem } from "@/lib/content"
+import type { Chapter } from "@/lib/content"
 
-export function ChapterMenu({ chapters }: { chapters: ChapterItem[] }) {
+export function ChapterMenu({ chapters }: { chapters: Chapter[] }) {
   const params = useSearchParams()
   const activeChapter = params.get("chapter") ?? chapters[0]?.slug
   const activeLesson =
@@ -40,40 +40,40 @@ export function ChapterMenu({ chapters }: { chapters: ChapterItem[] }) {
   return (
     <>
       {chapters.map((c) => (
-          <Collapsible
-              key={c.slug}
-              open={open.has(c.slug)}
-              onOpenChange={(isOpen) =>
-                  setOpen((prev) => {
-                    const next = new Set(prev)
-                    if (isOpen) next.add(c.slug)
-                    else next.delete(c.slug)
-                    return next
-                  })
-              }
-          >
-              <SidebarMenuItem>
-                  <CollapsibleTrigger render={<SidebarMenuButton />}>
-                    <span className="whitespace-normal break-words">{c.title}</span>
-                    <ChevronRight className="ml-auto shrink-0 transition-transform group-data-[panel-open]/menu-button:rotate-90" />
-                  </CollapsibleTrigger>
+        <Collapsible
+          key={c.slug}
+          open={open.has(c.slug)}
+          onOpenChange={(isOpen) =>
+            setOpen((prev) => {
+              const next = new Set(prev)
+              if (isOpen) next.add(c.slug)
+              else next.delete(c.slug)
+              return next
+            })
+          }
+        >
+          <SidebarMenuItem>
+            <CollapsibleTrigger render={<SidebarMenuButton />}>
+              <span className="whitespace-normal break-words">{c.title}</span>
+              <ChevronRight className="ml-auto shrink-0 transition-transform group-data-[panel-open]/menu-button:rotate-90" />
+            </CollapsibleTrigger>
 
-                  <CollapsibleContent>
-                      <SidebarMenuSub>
-                          {c.lessons.map((l) => (
-                              <SidebarMenuSubItem key={l.slug}>
-                                  <SidebarMenuSubButton
-                                    isActive={c.slug === activeChapter && l.slug === activeLesson}
-                                    render={<Link href={`/?chapter=${c.slug}&lesson=${l.slug}`} />}
-                                  >
-                                    <span>{l.title}</span>
-                                  </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                          ))}
-                      </SidebarMenuSub>
-                  </CollapsibleContent>
-              </SidebarMenuItem>
-          </Collapsible>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {c.lessons.map((l) => (
+                  <SidebarMenuSubItem key={l.slug}>
+                      <SidebarMenuSubButton
+                        isActive={c.slug === activeChapter && l.slug === activeLesson}
+                        render={<Link href={`/?chapter=${c.slug}&lesson=${l.slug}`} />}
+                      >
+                        <span>{l.title}</span>
+                      </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                ))}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </SidebarMenuItem>
+        </Collapsible>
       ))}
     </>
   )
