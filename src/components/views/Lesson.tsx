@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/resizable"
 import { Chapter } from '@/lib/content';
 import {cn} from "cn";
+
+export type LessonParams = Promise<{ chapter?: string; lesson?: string }>
 import { useSearchParams } from 'next/navigation';
 import { RunnerPanel, ExamplesPanel } from '@/components/panels/Runner';
 import {useTheme} from "next-themes";

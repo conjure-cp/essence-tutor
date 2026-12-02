@@ -6,66 +6,53 @@ import {
   SidebarMenuItem,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarGroupContent,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarGroupLabel
+  SidebarGroupContent
 } from "@/components/ui/sidebar"
 
 import Link from "next/link"
 import { getChapters } from "@/lib/content"
+import { ChapterMenu } from "./Chapter-Menu"
+import { ChapterSearch } from "./Chapter-Search"
 
+import { Suspense } from "react"
 
 export async function AppSidebar() {
     const chapters = await getChapters();
+
+    const searchEntries = chapters.flatMap((c) => c.lessons.map((l) => ({
+        chapterSlug: c.slug,
+        chapterTitle: c.title,
+        lessonSlug: l.slug,
+        lessonTitle: l.title,
+        content: l.value,
+    })))
     
-  return (
-    <Sidebar variant="floating">
-        <SidebarHeader>
-            <span>Essence Tutor</span>
+    return (
+        <Sidebar variant="floating">
+            <SidebarHeader>
+                <span className="text-lg font-bold">Essence Tutor</span>
+                 <ChapterSearch entries={searchEntries} />
+            </SidebarHeader>
 
-            <SidebarMenuButton render={<Link href="/" />}>
-            <span>Home</span>
-            </SidebarMenuButton>
-        </SidebarHeader>
-
-        <SidebarGroup className="overflow-x-hidden">
-            <SidebarGroupLabel className="h-10 text-lg font-bold text-foreground">Chapters</SidebarGroupLabel>
-            <SidebarGroupContent>
-                <SidebarMenu>
-                {chapters.map((c) => (
-                    <SidebarMenuItem key={c.slug}>
-                        <span className="whitespace-normal break-words">{c.title}</span>
-
-                    <SidebarMenuSub>
-                        {c.lessons.map((l) => (
-                        <SidebarMenuSubItem key={l.slug}>
-                            <SidebarMenuSubButton
-                            render={
-                                <Link href={`/?chapter=${c.slug}&lesson=${l.slug}`} />
-                            }
-                            >
-                            <span>{l.title}</span>
-                            </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                        ))}
-                    </SidebarMenuSub>
-                    </SidebarMenuItem>
-                ))}
-                </SidebarMenu>
-            </SidebarGroupContent>
+            <SidebarGroup className="overflow-x-hidden">
+                <SidebarGroupContent> 
+                    <SidebarMenu>
+                        <Suspense fallback={null}>
+                            <ChapterMenu chapters={chapters} />
+                        </Suspense>
+                    </SidebarMenu>
+                </SidebarGroupContent>
             </SidebarGroup>
 
-        <SidebarFooter>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton render={<Link href={"/help"} />} >
-                    <span>Help</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
-        </SidebarFooter>
-    </Sidebar>
-  )
+            <SidebarFooter>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton render={<Link href={"/help"} />} >
+                        Help
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarFooter>
+        </Sidebar>
+    )
 }
