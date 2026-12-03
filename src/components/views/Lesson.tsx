@@ -137,7 +137,7 @@ const LessonNav = ({ prev, next }: { prev?: NavTarget; next?: NavTarget }) => {
                     render={<Link href={lessonHref(prev)} />}
                 >
                     <ChevronLeft className="shrink-0" />
-                    <span className="truncate">{prev.title}</span>
+                    <span className="truncate">Previous: {prev.title}</span>
                 </Button>
             ) : (
                 <span />
@@ -150,7 +150,7 @@ const LessonNav = ({ prev, next }: { prev?: NavTarget; next?: NavTarget }) => {
                     nativeButton={false}
                     render={<Link href={lessonHref(next)} />}
                 >
-                    <span className="truncate">{next.title}</span>
+                    <span className="truncate">Next: {next.title}</span>
                     <ChevronRight className="shrink-0" />
                 </Button>
             ) : (
