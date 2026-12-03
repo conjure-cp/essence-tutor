@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGr
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { PlayIcon } from "lucide-react";
+import { PlayIcon, LoaderCircleIcon } from "lucide-react";
 import ReactCodeMirror from "@uiw/react-codemirror";
 import { Model } from "@/lib/model";
 import {WASMRunner} from "@/lib/runners/wasm";
@@ -83,6 +83,7 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
   const [runnerType, setRunnerType] = useState("oxide");
   const [paramsState, setParamsState] = useState<string>("");
   const [outputState, setOutputState] = useState(initialConsoleContent ?? "");
+  const [running, setRunning] = useState(false);
 
   const RUNNER_TYPES = [
     { label: "Local", value: "oxide" },
@@ -90,16 +91,26 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
   ];
 
   const solve = async () => {
-    if (Runner.getInstance() == undefined) {
-      updateRunner(runnerType);
+    if (running) return;
+    setRunning(true);
+    setOutputState(""); // clear the old result so the spinner isn't sitting over it
+
+    try {
+      if (Runner.getInstance() == undefined) {
+        updateRunner(runnerType);
+      }
+
+      let model: Model = new Model(editorState || "", new Map<string, string>());
+      let runner: Runner = Runner.getInstance()!;
+
+      await runner.solve(model, "minion");
+      console.log(model);
+      setOutputState(JSON.stringify(model.getSolutions() || "Error: No solutions found"));
+    } catch (e) {
+      setOutputState(`Error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setRunning(false);
     }
-
-    let model: Model = new Model(editorState || "", new Map<string, string>());
-    let runner: Runner = Runner.getInstance()!;
-
-    await runner.solve(model, "minion");
-    console.log(model);
-    setOutputState(JSON.stringify(model.getSolutions() || ""));
   }
 
   const updateRunner = (type: string) => {
@@ -185,7 +196,15 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
       
       <ResizablePanel defaultSize="25%">
         <Wrapper title="Output">
-          <OutputPanel theme={theme} state={outputState} setState={setOutputState} />
+          <div className="relative h-full">
+            <OutputPanel theme={theme} state={outputState} setState={setOutputState} />
+
+            {running && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-secondary/70">
+                <LoaderCircleIcon className="size-6 animate-spin" aria-label="Solving" />
+              </div>
+            )}
+          </div>
         </Wrapper>
       </ResizablePanel>
     
