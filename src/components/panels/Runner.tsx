@@ -105,7 +105,8 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
 
       await runner.solve(model, "minion");
       console.log(model);
-      setOutputState(JSON.stringify(model.getSolutions() || "Error: No solutions found"));
+      console.log(model.getError());
+      setOutputState(JSON.stringify(model.getSolutions()) || model.getError() || "Error: No solutions found");
     } catch (e) {
       setOutputState(`Error: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
