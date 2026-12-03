@@ -152,8 +152,8 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
 
         <Tooltip>
           <TooltipTrigger render={
-            <Button aria-label="Run" variant="outline" onClick={solve}>
-              <PlayIcon color="green" />
+            <Button aria-label="Run" variant="outline" onClick={solve} disabled={running}>
+              <PlayIcon color="green" /> 
             </Button>
           } />
           <TooltipContent>
