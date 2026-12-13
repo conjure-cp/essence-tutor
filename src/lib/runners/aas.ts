@@ -8,15 +8,19 @@ export const CONJURE_AAS_APPNAME = "essence-tutor";
 const sleep = (period: number) => new Promise(resolve => setTimeout(resolve, period));
 
 export class AASRunner implements Runner {
-  public async solve(model: Model, solver?: string, options?: string[]): Promise<void> {
+  public async solve(model: Model, solver?: string, options?: string[]): Promise<Model> {
       const jobId = await this.submit(model, solver ? solver : "kissat", options ? options : []);
       let timeout = 1000;
 
-      while (model.getState() == ModelState.Waiting) {
+      let processed = model.withState(ModelState.Waiting);
+      while (processed.getState() == ModelState.Waiting) {
         await sleep(timeout);
-        await this.poll(model, jobId);
+        processed = await this.poll(processed, jobId);
         timeout *= 2;
       }
+
+      console.log(processed);
+      return processed;
   }
 
   private async submit(model: Model, solver: string, options: string[]): Promise<string> {
@@ -31,18 +35,16 @@ export class AASRunner implements Runner {
           appName: CONJURE_AAS_APPNAME,
           solver: solver,
           model: model.getModel(),
-          data: model.getParameterJSONString(),
+          data: JSON.stringify(model.getParameters()),
           conjureOptions: options
         })
       }
     )).json();
 
-    model.setState(ModelState.Waiting);
-
     return (await response).jobid;
   }
 
-  private async poll(model: Model, jobId: string): Promise<void> {
+  private async poll(model: Model, jobId: string): Promise<Model> {
     const response = (await (await fetch(
       `${CONJURE_AAS_DOMAIN}/get`,
       {
@@ -58,26 +60,13 @@ export class AASRunner implements Runner {
     )).json());
 
     if (response.status.startsWith("terminated")) {
-      model.setError(response.logs.toString());
-      return;
-    }
-
-    if (response.status.startsWith("terminated")) {
-      model.setError(response.logs.toString());
-      return;
-    }
-
-    switch (response.status) {
-      case "ok":
-        model.setState(ModelState.Solved);
-        model.setSolutions(response.solution);
-        break;
-      case "wait":
-        model.setState(ModelState.Waiting);
-        break;
-      default:
-        model.setState(ModelState.Unsolved);
-        break;
+      return model.withError(response.logs.toString());
+    } else if (response.status.startsWith("terminated")) {
+      return model.withError(response.logs.toString());
+    } else if (response.status == "ok") {
+      return model.withSolutions(response.solution);
+    } else {
+      return model.withState(ModelState.Waiting);
     }
   }
 }
