@@ -8,6 +8,19 @@ By the end of this guide, you will have an understanding of CSPs and how to use 
 
 Essence Tutor contains two types of material: notes and exercises. You will learn Essence concepts before putting them into practice by working with example models. You will also be given real-world problems to solve from scratch throughout.
 
+```yaml
+tasks:
+  - number: 1
+    title: A task!
+    description: Do something fun!
+    boilerplate: |
+      find x : int(1..3)
+    
+  - number: 2
+    title: Another task!
+    description: Do something else fun!
+```
+
 ## How To Use This Guide
 Essence Tutor is composed of two parts: the learning material and the runner.
 
@@ -25,6 +38,13 @@ can take at a given time. Here are some of the common ones:
 - `s`: skip task.
 - `r`: manually re-run model.
 - `q`/`<esc>`: quit.
+
+```yaml
+tasks:
+  - number: 3
+    title: A final task.
+    description: You've finished the section!
+```
 
 ## Feedback?
 If you have feedback on how Essence Tutor works for you or have run into a problem, let us know!
