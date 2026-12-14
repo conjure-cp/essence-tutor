@@ -12,10 +12,6 @@ export const DEFAULT_RUNNER_TYPE: RunnerType = RunnerType.Local;
 let runner: Runner | undefined = undefined;
 
 export abstract class Runner {
-  public async solve(model: Model, solver?: string, options?: string[]): Promise<Model> {
-    throw new Error("cannot solve on abstract runner");
-  }
-
   public static setInstance(type: RunnerType) {
     switch (type) {
       case RunnerType.Local:
@@ -31,5 +27,14 @@ export abstract class Runner {
 
   public static getInstance(): Runner | undefined {
     return runner;
+  }
+
+  public static async solve(model: Model, solver?: string, options?: string[]): Promise<Model> {
+    if (!Runner.getInstance()) Runner.setInstance(DEFAULT_RUNNER_TYPE);
+    return await (Runner.getInstance())!.solve(model, solver, options);
+  }
+  
+  public async solve(model: Model, solver?: string, options?: string[]): Promise<Model> {
+    throw new Error("cannot solve on abstract runner");
   }
 }

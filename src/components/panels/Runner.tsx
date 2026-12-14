@@ -74,13 +74,11 @@ export const ExamplesPanel = ({ className =  "border-1 h-full overflow-hidden ro
 }
 
 interface RunnerPanelProps {
-  editorState: string,
-  setEditorState: Dispatch<SetStateAction<string>>,
-  initialConsoleContent?: string
+  model: Model,
+  setModel: Dispatch<SetStateAction<Model>>
 }
 
-export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent }: RunnerPanelProps) => {
-  const [model, setModel] = useState(new Model({}));
+export const RunnerPanel = ({ model, setModel }: RunnerPanelProps) => {
   const [runnerType, setRunnerType] = useState(DEFAULT_RUNNER_TYPE);
 
   const RUNNER_TYPES = [
@@ -88,12 +86,8 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
     { label: "Remote", value: RunnerType.Remote }
   ];
 
-  const solve = async () => {
-    if (!Runner.getInstance()) Runner.setInstance(runnerType);
-    let processed = await (Runner.getInstance())!.solve(model, "minion");
-    setModel(processed);
-  }
-
+  const solve = async () => setModel(await Runner.solve(model, "minion"));
+  
   const SolveAction = () => {
     return (
       <ButtonGroup>
