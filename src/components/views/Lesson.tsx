@@ -21,6 +21,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Task, TaskList, TaskState } from "@/components/TaskList";
 import YAML from "yaml";
+import { Model } from "@/lib/model";
 
 interface lessonPanelProps {
   className?: string,
@@ -32,8 +33,8 @@ type NavTarget = { chapter: string; lesson: string; title: string }
 export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
   const params = useSearchParams();
 
-  // setup the editor state (hooks must run before any early return)
-  const [editorState, setEditorState] = useState('find x, y: bool such that x != y');
+  // setup the model
+  const [model, setModel] = useState(new Model({ model: "find x, y : bool such that x != y" }));
 
   const chapter = params.get("chapter");
   const lesson = params.get("lesson");
@@ -66,7 +67,7 @@ export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
           <MarkdownPanel
             key={`${currentChapter.slug}/${currentLesson.slug}`}
             value={currentLesson.value}
-            setEditorState={setEditorState}
+            setEditorState={(v) => setModel(model.withModel(v as string))}
             prev={prev}
             next={next}
           />
@@ -74,7 +75,7 @@ export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize="50%">
-        <RunnerPanel editorState={editorState} setEditorState={setEditorState} initialConsoleContent="" />
+        <RunnerPanel model={model} setModel={setModel} />
       </ResizablePanel>
     </ResizablePanelGroup>
   )
