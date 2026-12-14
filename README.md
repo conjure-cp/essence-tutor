@@ -1,2 +1,30 @@
 # **Es**sence **Tut**or
-A friendly and interactive introduction to modelling with Essence.
+
+## Overview
+Essence Tutor is a friendly and interactive introduction to modelling with Essence. It aims to make learning the language easier and more accessible through the lessons and practical exercises.
+
+Essence is a modelling language used to describe and solve constraint satisfaction problems (CSPs). 
+
+## Features
+- Interactive lessons on Essence
+- Practical exercises with answers to enhance learning
+- Working editor to practice writing and running essence code on an actual model (Conjure/Conjure Oxide)  
+- Search bar for content
+
+## Structure
+The `content` folder houses all the lesson content.
+The `docs` folder contains material used in the production of the website, such as plans for content and user testing. 
+Lastly, `src` contains the source code for the project. 
+
+## To Run
+Install dependencies:
+`npm install`.
+
+Start the server:
+`npm run dev`.
+
+## Licence
+
+[TODO: add licence]
+
+<!-- This project is being produced by staff and students of University of St Andrews, and is licenced under the[](./LICENSE). -->
