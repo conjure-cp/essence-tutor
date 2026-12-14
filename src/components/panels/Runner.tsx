@@ -164,7 +164,7 @@ export const RunnerPanel = ({ model, setModel }: RunnerPanelProps) => {
             {
               model.getState() == ModelState.Pending &&
               <HoverCard>
-                <HoverCardTrigger><ClockFadingIcon color="grey" size="18" /></HoverCardTrigger>
+                <HoverCardTrigger delay={20} closeDelay={20} render={<ClockFadingIcon color="grey" size="18" />} />
                 <HoverCardContent className="flex flex-col gap-0.5">
                   <div className="font-semibold">Outdated!</div>
                   <div>The model has been changed since this output was generated. Re-run to get up-to-date results.</div>
