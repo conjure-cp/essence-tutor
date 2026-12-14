@@ -54,7 +54,7 @@ private formatLogs(logs: unknown): string {
     .filter((l) => !/^\d{4}-\d{2}-\d{2}T[\d:.]+Z /.test(l))
     .join("\n")
     .replace(/\/outdir\/model\.essence:\d+:\d+:/g, "")
-    .replace(/^Error:\n\s*/, "Error: ")
+    .replace(/^Error:\n\s*/, "Error:\n \ ")
     .trim();
 }
 
