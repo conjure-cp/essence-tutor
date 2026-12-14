@@ -45,7 +45,6 @@ const Wrapper = ({ title, children, actions }: WrapperProps) => {
   );
 }
 
-
 interface CodePanelProps {
   className?: string;
   theme?: "light" | "dark" | "none";

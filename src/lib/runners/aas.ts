@@ -42,6 +42,22 @@ export class AASRunner implements Runner {
     return (await response).jobid;
   }
 
+private formatLogs(logs: unknown): string {
+  const lines: string[] = Array.isArray(logs) ? logs.map(String) : [String(logs)];
+
+  const start = lines.findIndex((l) => l.startsWith("Error:"));
+  const relevant = start === -1 ? lines : lines.slice(start);
+
+  console.log( relevant);
+
+  return relevant
+    .filter((l) => !/^\d{4}-\d{2}-\d{2}T[\d:.]+Z /.test(l))
+    .join("\n")
+    .replace(/\/outdir\/model\.essence:\d+:\d+:/g, "")
+    .replace(/^Error:\n\s*/, "Error: ")
+    .trim();
+}
+
   private async poll(model: Model, jobId: string): Promise<void> {
     const response = (await (await fetch(
       `${CONJURE_AAS_DOMAIN}/get`,
@@ -58,7 +74,7 @@ export class AASRunner implements Runner {
     )).json());
 
     if (response.status.startsWith("terminated")) {
-      model.setError(response.logs.toString());
+      model.setError(this.formatLogs(response.logs));
       return;
     }
 
