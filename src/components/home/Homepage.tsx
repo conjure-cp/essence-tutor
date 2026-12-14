@@ -5,7 +5,8 @@ import magicalMerp from "@/assets/magicalMerp.png";
 import star from "@/assets/star.png";
 export default function HomePage() {
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center">
+    <div
+      className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-auto bg-linear-to-br from-purple-800 to-purple-50">
       {/* Ok, here's where the merp pic is. when you hover, she has magic!!!! */}
       <div className="group relative mb-8">
         <Image src={merp} alt="Merp" width={200} height={200} />
