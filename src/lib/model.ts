@@ -1,5 +1,6 @@
 export enum ModelState {
   Unsolved,
+  Pending,
   Waiting,
   Solved,
   NonTerminating,
@@ -72,15 +73,21 @@ export class Model {
 
   withModel(model: string): Model {
     return new Model({
+      state: ModelState.Pending,
       model: model,
       parameters: this.parameters,
+      solutions: this.solutions,
+      error: this.error
     });
   }
 
   withParameters(parameters: Map<string, any>): Model {
     return new Model({
+      state: ModelState.Pending,
       model: this.model,
-      parameters: parameters
+      parameters: parameters,
+      solutions: this.solutions,
+      error: this.error
     });
   }
 
@@ -89,7 +96,7 @@ export class Model {
       state: ModelState.Solved,
       model: this.model,
       parameters: this.parameters,
-      solutions: solutions
+      solutions: solutions,
     });
   }
 

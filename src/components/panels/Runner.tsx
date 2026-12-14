@@ -4,20 +4,20 @@ import {Dispatch, Fragment, ReactNode, SetStateAction, useEffect, useState} from
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../ui/resizable";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { DEFAULT_RUNNER_TYPE, Runner, RunnerType } from "@/lib/runners/abstract";
-import { AASRunner } from "@/lib/runners/aas";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup } from "../ui/select";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { PlayIcon } from "lucide-react";
+import { ClockFadingIcon, PlayIcon } from "lucide-react";
 import ReactCodeMirror from "@uiw/react-codemirror";
-import { Model } from "@/lib/model";
-import {WASMRunner} from "@/lib/runners/wasm";
+import { Model, ModelState } from "@/lib/model";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import {useTheme} from "next-themes";
 import {CopyButton} from "@/components/ui/copy-button";
 import {CopyAcrossButton} from "@/components/ui/copy-across";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card";
+import { cn } from "cn";
 
 interface WrapperProps {
   title: ReactNode,
@@ -29,10 +29,10 @@ const Wrapper = ({ title, children, actions }: WrapperProps) => {
   return (
     <div className="flex w-full h-full">
       <Card className="flex flex-col grow m-2 gap-2 py-2 bg-secondary min-h-0">
-        <CardHeader className="flex items-center justify-between shrink-0 px-3 py-0">
+        <CardHeader className="flex items-center justify-between shrink-0 px-4 py-0">
           <CardTitle className="text-sm font-medium">{title}</CardTitle>
           {actions && actions.length > 0 && (
-              <CardAction className="flex items-center gap-2">
+              <CardAction className="flex items-center gap-2 p-0 m-0">
                 {actions.map((action, i) => (
                     <Fragment key={i}>{action}</Fragment>
                 ))}
@@ -59,9 +59,9 @@ const EditorPanel = ({ className = "border-1 h-full overflow-hidden rounded-xl",
   );
 };
 
-const SolutionsPanel = ({ className =  "border-1 h-full overflow-hidden rounded-xl", theme, state, setState }: CodePanelProps) => {
+const SolutionsPanel = ({ className, theme, state, setState }: CodePanelProps) => {
   return (
-    <ReactCodeMirror className={className} height="100%" basicSetup={{highlightActiveLine: false, highlightActiveLineGutter: false}} theme={theme ?? "none"} value={state} editable={false} />
+    <ReactCodeMirror className={cn(className, "border-1 h-full overflow-hidden rounded-xl")} height="100%" basicSetup={{highlightActiveLine: false, highlightActiveLineGutter: false}} theme={theme ?? "none"} value={state} editable={false} />
   );
 }
 
@@ -133,7 +133,7 @@ export const RunnerPanel = ({ model, setModel }: RunnerPanelProps) => {
   return (
     <ResizablePanelGroup orientation="vertical">
 
-      <ResizablePanel defaultSize="75%">
+      <ResizablePanel defaultSize="60%">
         <Tabs defaultValue="model" className="h-full w-full gap-0">
           <Wrapper
             title={
@@ -157,9 +157,23 @@ export const RunnerPanel = ({ model, setModel }: RunnerPanelProps) => {
 
       <ResizableHandle withHandle />
 
-      <ResizablePanel defaultSize="25%">
-        <Wrapper title="Solutions">
-          <SolutionsPanel theme={theme} state={JSON.stringify(model.getSolutions(), null, 2)} />
+      <ResizablePanel defaultSize="40%">
+        <Wrapper title={
+          <div className="flex items-center gap-2">
+            <span>Solutions</span>
+            {
+              model.getState() == ModelState.Pending &&
+              <HoverCard>
+                <HoverCardTrigger><ClockFadingIcon color="grey" size="18" /></HoverCardTrigger>
+                <HoverCardContent className="flex flex-col gap-0.5">
+                  <div className="font-semibold">Outdated!</div>
+                  <div>The model has been changed since this output was generated. Re-run to get up-to-date results.</div>
+                </HoverCardContent>
+              </HoverCard>
+            }
+          </div>
+        }>
+          <SolutionsPanel className={model.getState() == ModelState.Pending ? "italic" : undefined} theme={theme} state={JSON.stringify(model.getSolutions(), null, 2)} />
         </Wrapper>
       </ResizablePanel>
 
