@@ -9,10 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGr
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { PlayIcon } from "lucide-react";
+import { PlayIcon, LoaderCircleIcon } from "lucide-react";
 import ReactCodeMirror from "@uiw/react-codemirror";
 import { Model } from "@/lib/model";
 import {WASMRunner} from "@/lib/runners/wasm";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import {useTheme} from "next-themes";
 import {CopyButton} from "@/components/ui/copy-button";
@@ -27,9 +28,9 @@ interface WrapperProps {
 const Wrapper = ({ title, children, actions }: WrapperProps) => {
   return (
     <div className="flex w-full h-full">
-      <Card className="flex felx-col grow m-2 bg-secondary min-h-0">
-        <CardHeader className="flex items-center justify-between shrink-0">
-          <CardTitle>{title}</CardTitle>
+      <Card className="flex flex-col grow m-2 gap-2 py-2 bg-secondary min-h-0">
+        <CardHeader className="flex items-center justify-between shrink-0 px-3 py-0">
+          <CardTitle className="text-sm font-medium">{title}</CardTitle>
           {actions && actions.length > 0 && (
               <CardAction className="flex items-center gap-2">
                 {actions.map((action, i) => (
@@ -38,12 +39,11 @@ const Wrapper = ({ title, children, actions }: WrapperProps) => {
               </CardAction>
           )}
         </CardHeader>
-        <CardContent className="flex-1 min-h-0 rounded-xl overflow-y-scroll">{children}</CardContent>
+        <CardContent className="flex-1 min-h-0 rounded-xl overflow-y-scroll px-3">{children}</CardContent>
       </Card>
     </div>
-  ); 
+  );
 }
-
 
 interface CodePanelProps {
   className?: string;
@@ -80,7 +80,9 @@ interface RunnerPanelProps {
 
 export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent }: RunnerPanelProps) => {
   const [runnerType, setRunnerType] = useState("oxide");
+  const [paramsState, setParamsState] = useState<string>("");
   const [outputState, setOutputState] = useState(initialConsoleContent ?? "");
+  const [running, setRunning] = useState(false);
 
   const RUNNER_TYPES = [
     { label: "Local", value: "oxide" },
@@ -88,16 +90,27 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
   ];
 
   const solve = async () => {
-    if (Runner.getInstance() == undefined) {
-      updateRunner(runnerType);
+    if (running) return;
+    setRunning(true);
+    setOutputState(""); // clear the old result so the spinner isn't sitting over it
+
+    try {
+      if (Runner.getInstance() == undefined) {
+        updateRunner(runnerType);
+      }
+
+      let model: Model = new Model(editorState || "", new Map<string, string>());
+      let runner: Runner = Runner.getInstance()!;
+
+      await runner.solve(model, "minion");
+      console.log(model);
+      console.log(model.getError());
+      setOutputState(JSON.stringify(model.getSolutions()) || model.getError() || "Error: No solutions found");
+    } catch (e) {
+      setOutputState(`Error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setRunning(false);
     }
-
-    let model: Model = new Model(editorState || "", new Map<string, string>());
-    let runner: Runner = Runner.getInstance()!;
-
-    await runner.solve(model, "minion");
-    console.log(model);
-    setOutputState(JSON.stringify(model.getSolutions() || ""));
   }
 
   const updateRunner = (type: string) => {
@@ -139,8 +152,8 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
 
         <Tooltip>
           <TooltipTrigger render={
-            <Button aria-label="Run" variant="outline" onClick={solve}>
-              <PlayIcon color="green" />
+            <Button aria-label="Run" variant="outline" onClick={solve} disabled={running}>
+              <PlayIcon color="green" /> 
             </Button>
           } />
           <TooltipContent>
@@ -158,16 +171,40 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
     <ResizablePanelGroup orientation="vertical">
       
       <ResizablePanel defaultSize="75%">
-        <Wrapper title="Editor" actions={[<CopyButton content={editorState} />, <SolveAction />]}>
-          <EditorPanel theme={theme} state={editorState} setState={setEditorState} />
+      <Tabs defaultValue="model" className="h-full w-full gap-0">
+        <Wrapper
+          title={
+            <TabsList variant="line">
+              <TabsTrigger value="model" className="text-sm">Model</TabsTrigger>
+              <TabsTrigger value="parameters" className="text-sm">Parameters</TabsTrigger>
+            </TabsList>
+          }
+          actions={[<CopyButton content={editorState} />, <SolveAction />]} >
+          
+          <TabsContent value="model" className="h-full">
+            <EditorPanel theme={theme} state={editorState} setState={setEditorState} />
+          </TabsContent>
+          
+          <TabsContent value="parameters" className="h-full">
+            <EditorPanel theme={theme} state={paramsState} setState={setParamsState} />
+          </TabsContent>
         </Wrapper>
-      </ResizablePanel>
+      </Tabs>
+    </ResizablePanel>
     
       <ResizableHandle withHandle />
       
       <ResizablePanel defaultSize="25%">
         <Wrapper title="Output">
-          <OutputPanel theme={theme} state={outputState} setState={setOutputState} />
+          <div className="relative h-full">
+            <OutputPanel theme={theme} state={outputState} setState={setOutputState} />
+
+            {running && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-secondary/70">
+                <LoaderCircleIcon className="size-6 animate-spin" aria-label="Solving" />
+              </div>
+            )}
+          </div>
         </Wrapper>
       </ResizablePanel>
     
