@@ -3,7 +3,6 @@
 import {Dispatch, Fragment, ReactNode, SetStateAction, useState} from "react";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../ui/resizable";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Runner } from "@/lib/runners/abstract";
 import { AASRunner } from "@/lib/runners/aas";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup } from "../ui/select";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -29,7 +28,7 @@ const Wrapper = ({ title, children, actions }: WrapperProps) => {
   return (
     <div className="flex w-full h-full">
       <Card className="flex flex-col grow m-2 gap-2 py-2 bg-secondary min-h-0">
-        <CardHeader className="flex items-center justify-between shrink-0 px-3 py-0">
+        <CardHeader className="flex flex-wrap items-center justify-between shrink-0 px-3 py-0">
           <CardTitle className="text-sm font-medium">{title}</CardTitle>
           {actions && actions.length > 0 && (
               <CardAction className="flex items-center gap-2">
@@ -95,12 +94,8 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
     setOutputState(""); // clear the old result so the spinner isn't sitting over it
 
     try {
-      if (Runner.getInstance() == undefined) {
-        updateRunner(runnerType);
-      }
-
-      let model: Model = new Model(editorState || "", new Map<string, string>());
-      let runner: Runner = Runner.getInstance()!;
+      const model = new Model(editorState, new Map<string, string>());
+      const runner = runnerType === "aas" ? new AASRunner() : new WASMRunner();
 
       await runner.solve(model, "minion");
       console.log(model);
@@ -113,28 +108,13 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
     }
   }
 
-  const updateRunner = (type: string) => {
-    switch (type) {
-      case "aas":
-        setRunnerType("aas");
-        Runner.setInstance(new AASRunner());
-        break;
-      case "oxide":
-        Runner.setInstance(new WASMRunner());
-        setRunnerType("oxide");
-        break;
-      default:
-        throw new Error("invalid runner type");
-    }
-  }
-
   const SolveAction = () => {
     return (
       <ButtonGroup>
         <Select
           items={RUNNER_TYPES}
           value={runnerType}
-          onValueChange={(value: string | null) => updateRunner(value as string)}
+          onValueChange={(value) => { if (value) setRunnerType(value) }}
         >
           <SelectTrigger>
             <SelectValue />

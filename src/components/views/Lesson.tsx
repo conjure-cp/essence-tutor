@@ -12,7 +12,8 @@ import {cn} from "cn";
 
 export type LessonParams = Promise<{ chapter?: string; lesson?: string }>
 import { useSearchParams } from 'next/navigation';
-import { RunnerPanel, ExamplesPanel } from '@/components/panels/Runner';
+import { EssencePlayground } from "@/components/EssencePlayground"
+import { ExamplesPanel } from '@/components/panels/Runner';
 import {useTheme} from "next-themes";
 import {Dispatch, isValidElement, ReactNode, SetStateAction, useState} from "react";
 import Link from "next/link"
@@ -71,7 +72,7 @@ export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize="50%">
-                <RunnerPanel editorState={editorState} setEditorState={setEditorState} initialConsoleContent="" />
+                <EssencePlayground model={editorState} setModel={setEditorState} />
             </ResizablePanel>
         </ResizablePanelGroup>
     )
