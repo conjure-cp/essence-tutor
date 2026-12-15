@@ -1,28 +1,36 @@
 export enum ModelState {
   Unsolved,
+  Pending,
   Waiting,
   Solved,
   NonTerminating,
   Error
 }
 
+export interface ModelProps {
+  state?: ModelState,
+  model?: string,
+  parameters?: Map<string, any>,
+  solutions?: Map<string, any>,
+  error?: string  
+}
+
 export class Model {
   private state: ModelState;
-
   private model: string;
-  private parameters: Map<string, string>;
-
-  private solutions: object[] | undefined;
+  private parameters: Map<string, any>;
+  private solutions: Map<string, any> | undefined;
   private error: string | undefined;
 
-  constructor(model: string, parameters: Map<string, string>) {
-    this.state = ModelState.Unsolved;
-
-    this.model = model;
-    this.parameters = parameters;
+  constructor({ state, model, parameters, solutions, error }: ModelProps) {
+    this.state = state ?? ModelState.Unsolved;
+    this.model = model ?? "";
+    this.parameters = parameters ?? new Map<string, any>();
+    this.solutions = solutions;
+    this.error = error;
   }
 
-  // accessors
+  // getting information from the model
 
   getState(): ModelState {
     return this.state;
@@ -32,57 +40,72 @@ export class Model {
     return this.model;
   }
 
-  getParameterJSONString(): string {
-    return JSON.stringify(this.parameters);
+  getParameters(): Map<string, any> {
+    return this.parameters;
   }
 
-  getParameterEssenceString(): string {
-    let result = "";
-    this.parameters.forEach((k: string, v: string) => {
-      result += `letting ${k} be ${v}\n`;
-    });
-    return result;
+  getParametersAsEssence(): string {
+    return "";
   }
 
-  getSolutionCount(): number | undefined {
-    return this.solutions?.length;
-  }
-
-  getSolutions(): object[] | undefined {
+  getSolutions(): Map<string, any> | undefined {
     return this.solutions;
   }
 
   getError(): string | undefined {
-    if (!this.error) return "";
-    return this.error.split("\n").slice(1).join("\n").trimEnd();
+    return this.error;
   }
 
-  // mutators
+  // modifiers
 
-  setModel(model: string) {
-    this.model = model;
+  withState(state: ModelState): Model {
+    if (state == ModelState.Solved && this.solutions == undefined) throw new Error("cannot have solved model with no solutions, use withSolutions instead");
+    if (state == ModelState.Error && this.error == undefined) throw new Error("cannot have error model with no error, use withError instead");
+    
+    return new Model({
+      state: state,
+      model: this.model,
+      parameters: this.parameters,
+      solutions: this.solutions,
+      error: this.error
+    });
   }
 
-  setState(state: ModelState) {
-    this.state = state;
+  withModel(model: string): Model {
+    return new Model({
+      state: ModelState.Pending,
+      model: model,
+      parameters: this.parameters,
+      solutions: this.solutions,
+      error: this.error
+    });
   }
 
-  setParameter(k: string, v: string) {
-    this.parameters.set(k, v);
+  withParameters(parameters: Map<string, any>): Model {
+    return new Model({
+      state: ModelState.Pending,
+      model: this.model,
+      parameters: parameters,
+      solutions: this.solutions,
+      error: this.error
+    });
   }
 
-  deleteParameter(k: string) {
-    this.parameters.delete(k);
+  withSolutions(solutions: Map<string, any>): Model {
+    return new Model({
+      state: ModelState.Solved,
+      model: this.model,
+      parameters: this.parameters,
+      solutions: solutions,
+    });
   }
 
-  setSolutions(sols: Map<string, string>[] | undefined) {
-    this.solutions = sols;
-  }
-
-  setError(error: string | undefined) {
-    this.error = error;
-    if (error != undefined) {
-      this.state = ModelState.Error;
-    }
+  withError(error: string): Model {
+    return new Model({
+      state: ModelState.Error,
+      model: this.model,
+      parameters: this.parameters,
+      error: error
+    });
   }
 }

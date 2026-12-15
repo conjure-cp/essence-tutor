@@ -3,11 +3,11 @@ import {Runner} from "@/lib/runners/abstract";
 import {RunOptions, RunResult} from "@/lib/runners/wasm/wasm-interfaces";
 
 export class WASMRunner implements Runner {
-    public async solve(model: Model, solver?: string, options?: string[]): Promise<void> {
+    public async solve(model: Model, solver?: string, options?: string[]): Promise<Model> {
         const args: string[] = ["solve", "/model.essence"];
         const files: {[key: string]: string} = { "/model.essence": model.getModel() };
 
-        const params: string = model.getParameterEssenceString();
+        const params: string = model.getParametersAsEssence();
 
         if (params) {
             args.push("/model.param");
@@ -24,13 +24,10 @@ export class WASMRunner implements Runner {
         const result: RunResult = await this.run(args, files, { captureFiles: ["/solutions.json"] });
 
         if (result.exitCode !== 0 || !("/solutions.json" in result.files)) {
-            model.setState(ModelState.Unsolved);
-            model.setError?.(result.stderr || result.stdout || `Conjure exited with code ${result.exitCode}`);
-            return;
+            return model.withError(result.stderr || result.stdout || `Exited with code ${result.exitCode}.`);
         }
 
-        model.setState(ModelState.Solved);
-        model.setSolutions(JSON.parse(result.files["/solutions.json"]));
+        return model.withSolutions(JSON.parse(result.files["/solutions.json"]));
     }
 
     private async run(
