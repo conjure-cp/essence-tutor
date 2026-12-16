@@ -1,14 +1,6 @@
-import {LessonPanel} from "@/components/views/Lesson"
-import {getChapters} from "@/lib/content";
-import { Suspense } from "react";
+import { EssenceTutorial } from "@/components/EssenceTutorial"
+import { getChapters } from "@/lib/content"
 
 export default async function Home() {
-  const chapters = await getChapters();
-  
-  return (
-    <Suspense fallback="loading...">
-      <LessonPanel chapters={chapters} />
-    </Suspense>
-  )
+  return <EssenceTutorial chapters={await getChapters()} />
 }
-
