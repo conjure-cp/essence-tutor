@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense} from "react";
 import "./globals.css";
 
 import { SidebarProvider } from "@/components/ui/sidebar"
@@ -41,9 +42,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               disableTransitionOnChange
           >
             <SidebarProvider className="h-svh">
-              <HideSidebarForHomepage>
-                <AppSidebar />
-              </HideSidebarForHomepage>
+              {/* suspense: "put nothing here for now and load in the rest. 
+              If someone visits, check the URL, then show sidebar (or nothing if they're on homepage)" */}
+              <Suspense fallback={null}>
+                <HideSidebarForHomepage>
+                  <AppSidebar />
+                </HideSidebarForHomepage>
+              </Suspense>
               <main className="flex min-w-0 flex-1 flex-col">
                 <SiteHeader />
                 {/* add dark mode trigger */}
