@@ -1,5 +1,6 @@
 "use client";
 
+// displays the homepage when the url search params are empty
 import { useSearchParams } from "next/navigation";
 export default function DisplayForHomepage({ children}: {children: React.ReactNode}) {
     const constraints = useSearchParams();

@@ -7,6 +7,7 @@ import {ThemeProvider} from "next-themes";
 import {AppSidebar} from "@/components/panels/Sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {SiteHeader} from "@/components/panels/Site-Header";
+import HideSidebarForHomepage from "@/components/home/HideSidebarForHomepage";
 
 
 const geistSans = Geist({
@@ -40,11 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               disableTransitionOnChange
           >
             <SidebarProvider className="h-svh">
-              <AppSidebar />
+              <HideSidebarForHomepage>
+                <AppSidebar />
+              </HideSidebarForHomepage>
               <main className="flex min-w-0 flex-1 flex-col">
                 <SiteHeader />
                 {/* add dark mode trigger */}
-                {children}
+                  {children}
               </main>
             </SidebarProvider>
           </ThemeProvider>
