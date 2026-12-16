@@ -8,7 +8,7 @@ export default async function Home() {
   const chapters = await getChapters();
   
   return (
-    <main>
+    <main className="flex min-h-0 flex-1 flex-col">
       <Suspense fallback="loading...">
         <DisplayForHomepage>
           <Homepage></Homepage>
