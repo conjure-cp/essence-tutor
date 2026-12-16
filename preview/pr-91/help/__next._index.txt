@@ -1,16 +1,18 @@
 1:"$Sreact.fragment"
 2:"/essence-tutor/preview/pr-91/_next/static/chunks/1e4xy-_1_iurn.js"
 3:"/essence-tutor/preview/pr-91/_next/static/chunks/14ooyzj9j29ss.js"
-4:"/essence-tutor/preview/pr-91/_next/static/chunks/15o9dxd3k41gw.js"
+4:"/essence-tutor/preview/pr-91/_next/static/chunks/1a_tds26ah_uo.js"
 5:I[46798,["$2","$3","$4"],"TooltipProvider"]
 6:I[18071,["$2","$3","$4"],"ThemeProvider"]
 7:I[30909,["$2","$3","$4"],"SidebarProvider"]
-8:I[30909,["$2","$3","$4"],"Sidebar"]
-9:I[30909,["$2","$3","$4"],"SidebarHeader"]
-a:I[1843,["$2","$3","$4"],"ChapterSearch"]
+8:"$Sreact.suspense"
+9:I[87025,["$2","$3","$4"],"default"]
+a:I[30909,["$2","$3","$4"],"Sidebar"]
+b:I[30909,["$2","$3","$4"],"SidebarHeader"]
+c:I[1843,["$2","$3","$4"],"ChapterSearch"]
 :HL["/essence-tutor/preview/pr-91/_next/static/chunks/361w87mea3yxc.css","style"]
 :HL["/essence-tutor/preview/pr-91/_next/static/chunks/2-lr0c96x2tg2.css","style"]
-b:T730,# Introduction
+d:T730,# Introduction
 Welcome to Essence Tutor!
 
 Essence is a modelling language used to describe and solve constraint satisfaction problems (CSPs). It is declarative, meaning you do not need to have knowledge of _how_ to solve such problems to be able to solve them.
@@ -41,7 +43,7 @@ can take at a given time. Here are some of the common ones:
 ## Feedback?
 If you have feedback on how Essence Tutor works for you or have run into a problem, let us know!
 [Submit an issue](https://github.com/conjure-cp/essence-tutor/issues/new).
-c:T880,# CSPs and Constraints Programming
+e:T880,# CSPs and Constraints Programming
 A Constraint Satisfaction Problem, or CSP, is a puzzle that contains a few important fields that all play a part in getting to the solution, and does so without much guidance aside from being given some rules, or *constraints*. CSPs will be covered more later on.
 
 For now, we can think of CSPs as regular problems that are modelled a bit differently, and rely on a set of constraints to create a solution; they're not given other instructions!
@@ -63,7 +65,7 @@ From this point in the guide, Conjure and Conjure-Oxide will be mentioned sparin
 > **Aside:** [Conjure Oxide](https://github.com/conjure-cp/conjure-oxide) is a re-write of Conjure in Rust and is the subject of the AI for Decision Making VIP at the University of St. Andrews. While it has not yet reached feature parity, you can try it out with Essence Tutor by <insert how that works here>.
 
 In the next section, we will see an example Essence model for a simple CSP.
-d:T41b,# Essence
+f:T41b,# Essence
 So, why use Essence?
 
 There are a number of reasons, but they all essentially come back to making it easier to get computers to solve CSPs.
@@ -75,7 +77,7 @@ There are a number of reasons, but they all essentially come back to making it e
 
 ## The First Model
 So, let's have a look at our first model and some of the basic constructs you will use when writing Essence. In the next section we will look at a model which solves a simple problem, and walk through each Essence component that represents the problem.
-e:Td00,# Model Structure
+10:Td00,# Model Structure
 Essence models can broadly be split into three sections: declarations, constraints and objectives. Together, they build a precise definition of the solution you are looking for that can be transferred between solvers.
 
 > **Aside:** Domains describe the range of values something can be. You can think of them like data types or the bag of values that a solver can choose from. More on these later.
@@ -161,7 +163,7 @@ Say you wanted to minimise the value of `x`, you would include this in the model
 minimising x
 ```
 _Making x as small as possible._
-f:T10a9,# Logic Operations
+11:T10a9,# Logic Operations
 You can perform logic operations on declarations with a Boolean domain to create statements which hold an overall logical truth-value.
 
 ## The Fundamental Operations
@@ -267,7 +269,7 @@ This looks complicated, so let's break it down, adding brackets to make things m
 - Now we look at AND, so `!y /\ !(z -> y)` is next.
 - After this we look at OR, so `x \/ (!y /\ !(z -> y))` is evaluated.
 - Finally, we look at iff, and we evaluate the overall statement `(x \/ (!y /\ !(z -> y))) <-> x`.
-10:T9fb,# The Integer Domain
+12:T9fb,# The Integer Domain
 Integer domains are used to refer to a set of whole numbers. This set can be constrained to a range or can be left open.
 
 Some properties:
@@ -330,7 +332,7 @@ find e : int(..10)
 
 ## Bounded By An Expression
 !! TODO
-11:Td11,# Basic Domains
+13:Td11,# Basic Domains
 The last section briefly introduced you to domains. To recap, these define the range of values that any given variable or declaration can hold. You can think of them as similar to that of data types in traditional programming languages, or the bag from which a value can be chosen.
 
 Domains can refer to a finite or infinite set of values, but infinite domains can only be used for aliases and parameters.
@@ -406,25 +408,24 @@ If you wanted to declare an alias `y` which is the set `{1,2,3}`, you would writ
 ```
 letting y be {1,2,3}
 ````
-16:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/essence-tutor/preview/pr-91/_next/static/chunks/361w87mea3yxc.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/essence-tutor/preview/pr-91/_next/static/chunks/2-lr0c96x2tg2.css","precedence":"next"}],["$","script","script-0",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/1e4xy-_1_iurn.js","async":true}],["$","script","script-1",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/14ooyzj9j29ss.js","async":true}],["$","script","script-2",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/15o9dxd3k41gw.js","async":true}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"h-svh overflow-hidden flex flex-col bg-background","children":["$","$L5",null,{"children":["$","$L6",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"disableTransitionOnChange":true,"children":["$","$L7",null,{"className":"h-svh","children":[["$","$L8",null,{"variant":"floating","children":[["$","$L9",null,{"children":[["$","span",null,{"className":"text-lg font-bold","children":"Essence Tutor"}],["$","$La",null,{"entries":[{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"01-introduction","lessonTitle":"Introduction","content":"$b"},{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"02-constraint-problems","lessonTitle":"CSPs and Constraints Programming","content":"$c"},{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"03-essence","lessonTitle":"Essence","content":"$d"},{"chapterSlug":"01-model-structure","chapterTitle":"Model structure","lessonSlug":"01-model-structure","lessonTitle":"Model Structure","content":"$e"},{"chapterSlug":"02-booleans","chapterTitle":"Booleans","lessonSlug":"01-the-boolean-domain","lessonTitle":"The Boolean Domain","content":"# The Boolean Domain\nBoolean domains are used to express the truth-value of logical constructs. Something with a Boolean domain can be of the value `true` or `false`.\n\nSome properties:\n- Declarations with the Boolean domain can hold one of the values `true` or `false`.\n- The Boolean domain is finite, since there are only two possible values within it.\n- Objective statements cannot be used on declarations with a Boolean domain at this time. That means they cannot be directly minimised or maximised.\n\nThe keyword `bool` is used to denote this domain. So, if you wanted to declare a decision variable `a` with a Boolean domain, you would write the following in your model:\n\n```\nfind a : bool\n```\n*Find an a which is either true or false.*\n\nRemember you can't directly minimise or maximise a Boolean!\n\n```\n$ Invalid!\nmaximise a\n```\n"},{"chapterSlug":"02-booleans","chapterTitle":"Booleans","lessonSlug":"02-logic-operations","lessonTitle":"Logic Operations","content":"$f"},{"chapterSlug":"03-integers","chapterTitle":"Integers","lessonSlug":"01-the-integer-domain","lessonTitle":"The Integer Domain","content":"$10"},{"chapterSlug":"03-integers","chapterTitle":"Integers","lessonSlug":"02-arithmetic-and-comparison","lessonTitle":"Arithmetic and Comparison","content":"# Arithmetic and Comparison\nEssence includes the standard arithmetic and comparison operators.\n\n## Arithmetic\n- `x + y` - addition.\n- `x - y` - subtraction.\n- `x * y` - multiplication.\n- `x / y` - *integer* division.\n- `x % y` - modulo (remainder of `x` divided by `y`).\n- `x ** y` - exponential (`x` to the power of `y`).\n- `x!` or `factorial(x)` - factorial.\n- `|x|` - absolute value (positive value).\n\n## Comparison\n- `x = y` - equality (notice that it's one symbol!).\n- `x != y` - inequality.\n- `x < y` - less than.\n- `x <= y` - less than or equal to.\n- `x > y` - greater than.\n- `x >= y` - greater than or equal to.\n"},{"chapterSlug":"99-misc","chapterTitle":"Misc","lessonSlug":"02-basic-domains","lessonTitle":"Basic Domains","content":"$11"}]}]]}],"$L12","$L13"]}],"$L14"]}]}]}]}]}]]}],"p":"$@15","v":null,"s":"$16"}}},"a":"$@17","u":"$@18","b":"fBGRaT4yspbGm8yqUzUSX"}
-19:I[30909,["$2","$3","$4"],"SidebarGroup"]
-1a:"SidebarGroupContent"
-1b:I[30909,["$2","$3","$4"],"$1a"]
-1c:I[30909,["$2","$3","$4"],"SidebarMenu"]
-1d:"$Sreact.suspense"
-1e:I[69990,["$2","$3","$4"],"ChapterMenu"]
-26:I[30909,["$2","$3","$4"],"SidebarFooter"]
-27:I[30909,["$2","$3","$4"],"SidebarMenuItem"]
-28:"SidebarMenuButton"
-29:I[30909,["$2","$3","$4"],"$28"]
-2a:I[77663,["$2","$3","$4"],""]
-2b:I[30909,["$2","$3","$4"],"SidebarTrigger"]
-2c:I[72436,["$2","$3","$4"],"Separator"]
-2d:I[41606,["$2","$3","$4"],"Button"]
-2e:I[46798,["$2","$3","$4"],"Tooltip"]
-2f:I[46798,["$2","$3","$4"],"TooltipTrigger"]
-1f:T730,# Introduction
+18:X
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/essence-tutor/preview/pr-91/_next/static/chunks/361w87mea3yxc.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/essence-tutor/preview/pr-91/_next/static/chunks/2-lr0c96x2tg2.css","precedence":"next"}],["$","script","script-0",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/1e4xy-_1_iurn.js","async":true}],["$","script","script-1",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/14ooyzj9j29ss.js","async":true}],["$","script","script-2",{"src":"/essence-tutor/preview/pr-91/_next/static/chunks/1a_tds26ah_uo.js","async":true}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"h-svh overflow-hidden flex flex-col bg-background","children":["$","$L5",null,{"children":["$","$L6",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"disableTransitionOnChange":true,"children":["$","$L7",null,{"className":"h-svh","children":[["$","$8",null,{"fallback":null,"children":["$","$L9",null,{"children":["$","$La",null,{"variant":"floating","children":[["$","$Lb",null,{"children":[["$","span",null,{"className":"text-lg font-bold","children":"Essence Tutor"}],["$","$Lc",null,{"entries":[{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"01-introduction","lessonTitle":"Introduction","content":"$d"},{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"02-constraint-problems","lessonTitle":"CSPs and Constraints Programming","content":"$e"},{"chapterSlug":"00-first-steps","chapterTitle":"First steps","lessonSlug":"03-essence","lessonTitle":"Essence","content":"$f"},{"chapterSlug":"01-model-structure","chapterTitle":"Model structure","lessonSlug":"01-model-structure","lessonTitle":"Model Structure","content":"$10"},{"chapterSlug":"02-booleans","chapterTitle":"Booleans","lessonSlug":"01-the-boolean-domain","lessonTitle":"The Boolean Domain","content":"# The Boolean Domain\nBoolean domains are used to express the truth-value of logical constructs. Something with a Boolean domain can be of the value `true` or `false`.\n\nSome properties:\n- Declarations with the Boolean domain can hold one of the values `true` or `false`.\n- The Boolean domain is finite, since there are only two possible values within it.\n- Objective statements cannot be used on declarations with a Boolean domain at this time. That means they cannot be directly minimised or maximised.\n\nThe keyword `bool` is used to denote this domain. So, if you wanted to declare a decision variable `a` with a Boolean domain, you would write the following in your model:\n\n```\nfind a : bool\n```\n*Find an a which is either true or false.*\n\nRemember you can't directly minimise or maximise a Boolean!\n\n```\n$ Invalid!\nmaximise a\n```\n"},{"chapterSlug":"02-booleans","chapterTitle":"Booleans","lessonSlug":"02-logic-operations","lessonTitle":"Logic Operations","content":"$11"},{"chapterSlug":"03-integers","chapterTitle":"Integers","lessonSlug":"01-the-integer-domain","lessonTitle":"The Integer Domain","content":"$12"},{"chapterSlug":"03-integers","chapterTitle":"Integers","lessonSlug":"02-arithmetic-and-comparison","lessonTitle":"Arithmetic and Comparison","content":"# Arithmetic and Comparison\nEssence includes the standard arithmetic and comparison operators.\n\n## Arithmetic\n- `x + y` - addition.\n- `x - y` - subtraction.\n- `x * y` - multiplication.\n- `x / y` - *integer* division.\n- `x % y` - modulo (remainder of `x` divided by `y`).\n- `x ** y` - exponential (`x` to the power of `y`).\n- `x!` or `factorial(x)` - factorial.\n- `|x|` - absolute value (positive value).\n\n## Comparison\n- `x = y` - equality (notice that it's one symbol!).\n- `x != y` - inequality.\n- `x < y` - less than.\n- `x <= y` - less than or equal to.\n- `x > y` - greater than.\n- `x >= y` - greater than or equal to.\n"},{"chapterSlug":"99-misc","chapterTitle":"Misc","lessonSlug":"02-basic-domains","lessonTitle":"Basic Domains","content":"$13"}]}]]}],"$L14","$L15"]}]}]}],"$L16"]}]}]}]}]}]]}],"p":"$@17","v":null,"s":"$18"}}},"a":"$@19","u":"$@1a","b":"9eLyz2tKcTTc2kVzoFwgD"}
+1b:I[30909,["$2","$3","$4"],"SidebarGroup"]
+1c:"SidebarGroupContent"
+1d:I[30909,["$2","$3","$4"],"$1c"]
+1e:I[30909,["$2","$3","$4"],"SidebarMenu"]
+1f:I[30909,["$2","$3","$4"],"SidebarMenuItem"]
+20:"SidebarMenuButton"
+21:I[30909,["$2","$3","$4"],"$20"]
+22:I[77663,["$2","$3","$4"],""]
+23:I[69990,["$2","$3","$4"],"ChapterMenu"]
+2b:I[30909,["$2","$3","$4"],"SidebarFooter"]
+2c:I[30909,["$2","$3","$4"],"SidebarTrigger"]
+2d:I[72436,["$2","$3","$4"],"Separator"]
+2e:I[41606,["$2","$3","$4"],"Button"]
+2f:I[46798,["$2","$3","$4"],"Tooltip"]
+30:I[46798,["$2","$3","$4"],"TooltipTrigger"]
+24:T730,# Introduction
 Welcome to Essence Tutor!
 
 Essence is a modelling language used to describe and solve constraint satisfaction problems (CSPs). It is declarative, meaning you do not need to have knowledge of _how_ to solve such problems to be able to solve them.
@@ -455,7 +456,7 @@ can take at a given time. Here are some of the common ones:
 ## Feedback?
 If you have feedback on how Essence Tutor works for you or have run into a problem, let us know!
 [Submit an issue](https://github.com/conjure-cp/essence-tutor/issues/new).
-20:T880,# CSPs and Constraints Programming
+25:T880,# CSPs and Constraints Programming
 A Constraint Satisfaction Problem, or CSP, is a puzzle that contains a few important fields that all play a part in getting to the solution, and does so without much guidance aside from being given some rules, or *constraints*. CSPs will be covered more later on.
 
 For now, we can think of CSPs as regular problems that are modelled a bit differently, and rely on a set of constraints to create a solution; they're not given other instructions!
@@ -477,7 +478,7 @@ From this point in the guide, Conjure and Conjure-Oxide will be mentioned sparin
 > **Aside:** [Conjure Oxide](https://github.com/conjure-cp/conjure-oxide) is a re-write of Conjure in Rust and is the subject of the AI for Decision Making VIP at the University of St. Andrews. While it has not yet reached feature parity, you can try it out with Essence Tutor by <insert how that works here>.
 
 In the next section, we will see an example Essence model for a simple CSP.
-21:T41b,# Essence
+26:T41b,# Essence
 So, why use Essence?
 
 There are a number of reasons, but they all essentially come back to making it easier to get computers to solve CSPs.
@@ -489,7 +490,7 @@ There are a number of reasons, but they all essentially come back to making it e
 
 ## The First Model
 So, let's have a look at our first model and some of the basic constructs you will use when writing Essence. In the next section we will look at a model which solves a simple problem, and walk through each Essence component that represents the problem.
-22:Td00,# Model Structure
+27:Td00,# Model Structure
 Essence models can broadly be split into three sections: declarations, constraints and objectives. Together, they build a precise definition of the solution you are looking for that can be transferred between solvers.
 
 > **Aside:** Domains describe the range of values something can be. You can think of them like data types or the bag of values that a solver can choose from. More on these later.
@@ -575,7 +576,7 @@ Say you wanted to minimise the value of `x`, you would include this in the model
 minimising x
 ```
 _Making x as small as possible._
-23:T10a9,# Logic Operations
+28:T10a9,# Logic Operations
 You can perform logic operations on declarations with a Boolean domain to create statements which hold an overall logical truth-value.
 
 ## The Fundamental Operations
@@ -681,7 +682,7 @@ This looks complicated, so let's break it down, adding brackets to make things m
 - Now we look at AND, so `!y /\ !(z -> y)` is next.
 - After this we look at OR, so `x \/ (!y /\ !(z -> y))` is evaluated.
 - Finally, we look at iff, and we evaluate the overall statement `(x \/ (!y /\ !(z -> y))) <-> x`.
-24:T9fb,# The Integer Domain
+29:T9fb,# The Integer Domain
 Integer domains are used to refer to a set of whole numbers. This set can be constrained to a range or can be left open.
 
 Some properties:
@@ -744,7 +745,7 @@ find e : int(..10)
 
 ## Bounded By An Expression
 !! TODO
-25:Td11,# Basic Domains
+2a:Td11,# Basic Domains
 The last section briefly introduced you to domains. To recap, these define the range of values that any given variable or declaration can hold. You can think of them as similar to that of data types in traditional programming languages, or the bag from which a value can be chosen.
 
 Domains can refer to a finite or infinite set of values, but infinite domains can only be used for aliases and parameters.
@@ -820,18 +821,18 @@ If you wanted to declare an alias `y` which is the set `{1,2,3}`, you would writ
 ```
 letting y be {1,2,3}
 ````
-12:["$","$L19",null,{"className":"overflow-x-hidden","children":["$","$L1b",null,{"children":["$","$L1c",null,{"children":["$","$1d",null,{"fallback":null,"children":["$","$L1e",null,{"chapters":[{"slug":"00-first-steps","title":"First steps","lessons":[{"slug":"01-introduction","title":"Introduction","value":"$1f"},{"slug":"02-constraint-problems","title":"CSPs and Constraints Programming","value":"$20"},{"slug":"03-essence","title":"Essence","value":"$21"}]},{"slug":"01-model-structure","title":"Model structure","lessons":[{"slug":"01-model-structure","title":"Model Structure","value":"$22"}]},{"slug":"02-booleans","title":"Booleans","lessons":[{"slug":"01-the-boolean-domain","title":"The Boolean Domain","value":"# The Boolean Domain\nBoolean domains are used to express the truth-value of logical constructs. Something with a Boolean domain can be of the value `true` or `false`.\n\nSome properties:\n- Declarations with the Boolean domain can hold one of the values `true` or `false`.\n- The Boolean domain is finite, since there are only two possible values within it.\n- Objective statements cannot be used on declarations with a Boolean domain at this time. That means they cannot be directly minimised or maximised.\n\nThe keyword `bool` is used to denote this domain. So, if you wanted to declare a decision variable `a` with a Boolean domain, you would write the following in your model:\n\n```\nfind a : bool\n```\n*Find an a which is either true or false.*\n\nRemember you can't directly minimise or maximise a Boolean!\n\n```\n$ Invalid!\nmaximise a\n```\n"},{"slug":"02-logic-operations","title":"Logic Operations","value":"$23"}]},{"slug":"03-integers","title":"Integers","lessons":[{"slug":"01-the-integer-domain","title":"The Integer Domain","value":"$24"},{"slug":"02-arithmetic-and-comparison","title":"Arithmetic and Comparison","value":"# Arithmetic and Comparison\nEssence includes the standard arithmetic and comparison operators.\n\n## Arithmetic\n- `x + y` - addition.\n- `x - y` - subtraction.\n- `x * y` - multiplication.\n- `x / y` - *integer* division.\n- `x % y` - modulo (remainder of `x` divided by `y`).\n- `x ** y` - exponential (`x` to the power of `y`).\n- `x!` or `factorial(x)` - factorial.\n- `|x|` - absolute value (positive value).\n\n## Comparison\n- `x = y` - equality (notice that it's one symbol!).\n- `x != y` - inequality.\n- `x < y` - less than.\n- `x <= y` - less than or equal to.\n- `x > y` - greater than.\n- `x >= y` - greater than or equal to.\n"}]},{"slug":"99-misc","title":"Misc","lessons":[{"slug":"02-basic-domains","title":"Basic Domains","value":"$25"}]}]}]}]}]}]}]
-13:["$","$L26",null,{"children":["$","$L1c",null,{"children":["$","$L27",null,{"children":["$","$L29",null,{"render":["$","$L2a",null,{"href":"/help"}],"children":"Help"}]}]}]}]
-30:T758,M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.40314:["$","main",null,{"className":"flex min-w-0 flex-1 flex-col","children":[["$","header",null,{"className":"p-2 flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear","children":["$","div",null,{"className":"flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6","children":[["$","$L2b",null,{"className":"-ml-1"}],["$","$L2c",null,{"orientation":"vertical","className":"mx-2"}],["$","h1",null,{"className":"select-none text-base font-medium","children":"Essence Tutor"}],["$","div",null,{"className":"ml-auto flex items-center gap-2","children":[["$","$L2d",null,{"data-slot":"button","className":"group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5","aria-label":"Visit our Github","children":["$","a",null,{"href":"https://github.com/conjure-cp/essence-tutor","rel":"essence tutor github","target":"_blank","children":"Report an Issue"}]}],["$","$L2e",null,{"children":[["$","$L2f",null,{"render":["$","$L2d",null,{"data-slot":"button","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-9","aria-label":"Visit our Github","children":["$","a",null,{"href":"https://github.com/conjure-cp/essence-tutor","rel":"essence tutor github","target":"_blank","children":["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 256 250","className":"dark:invert","children":["$","path",null,{"fill":"#161614","d":"$30"}]}]}]}]}],"$L31"]}],"$L32"]}]]}]}],"$L33"]}]
-34:I[46798,["$2","$3","$4"],"TooltipContent"]
-35:I[12933,["$2","$3","$4"],"ModeToggle"]
-36:I[29731,["$2","$3","$4"],"default"]
-37:I[83960,["$2","$3","$4"],"default"]
-31:["$","$L34",null,{"children":["$","p",null,{"children":"Github"}]}]
-32:["$","$L35",null,{}]
-33:["$","$L36",null,{"parallelRouterKey":"children","template":["$","$L37",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]
-18:true
-16:300
-16:C
-17:0
-15:"$undefined"
+14:["$","$L1b",null,{"className":"overflow-x-hidden","children":["$","$L1d",null,{"children":["$","$L1e",null,{"children":[["$","$L1f",null,{"children":["$","$L21",null,{"render":["$","$L22",null,{"href":"/"}],"children":"Home"}]}],["$","$8",null,{"fallback":null,"children":["$","$L23",null,{"chapters":[{"slug":"00-first-steps","title":"First steps","lessons":[{"slug":"01-introduction","title":"Introduction","value":"$24"},{"slug":"02-constraint-problems","title":"CSPs and Constraints Programming","value":"$25"},{"slug":"03-essence","title":"Essence","value":"$26"}]},{"slug":"01-model-structure","title":"Model structure","lessons":[{"slug":"01-model-structure","title":"Model Structure","value":"$27"}]},{"slug":"02-booleans","title":"Booleans","lessons":[{"slug":"01-the-boolean-domain","title":"The Boolean Domain","value":"# The Boolean Domain\nBoolean domains are used to express the truth-value of logical constructs. Something with a Boolean domain can be of the value `true` or `false`.\n\nSome properties:\n- Declarations with the Boolean domain can hold one of the values `true` or `false`.\n- The Boolean domain is finite, since there are only two possible values within it.\n- Objective statements cannot be used on declarations with a Boolean domain at this time. That means they cannot be directly minimised or maximised.\n\nThe keyword `bool` is used to denote this domain. So, if you wanted to declare a decision variable `a` with a Boolean domain, you would write the following in your model:\n\n```\nfind a : bool\n```\n*Find an a which is either true or false.*\n\nRemember you can't directly minimise or maximise a Boolean!\n\n```\n$ Invalid!\nmaximise a\n```\n"},{"slug":"02-logic-operations","title":"Logic Operations","value":"$28"}]},{"slug":"03-integers","title":"Integers","lessons":[{"slug":"01-the-integer-domain","title":"The Integer Domain","value":"$29"},{"slug":"02-arithmetic-and-comparison","title":"Arithmetic and Comparison","value":"# Arithmetic and Comparison\nEssence includes the standard arithmetic and comparison operators.\n\n## Arithmetic\n- `x + y` - addition.\n- `x - y` - subtraction.\n- `x * y` - multiplication.\n- `x / y` - *integer* division.\n- `x % y` - modulo (remainder of `x` divided by `y`).\n- `x ** y` - exponential (`x` to the power of `y`).\n- `x!` or `factorial(x)` - factorial.\n- `|x|` - absolute value (positive value).\n\n## Comparison\n- `x = y` - equality (notice that it's one symbol!).\n- `x != y` - inequality.\n- `x < y` - less than.\n- `x <= y` - less than or equal to.\n- `x > y` - greater than.\n- `x >= y` - greater than or equal to.\n"}]},{"slug":"99-misc","title":"Misc","lessons":[{"slug":"02-basic-domains","title":"Basic Domains","value":"$2a"}]}]}]}]]}]}]}]
+15:["$","$L2b",null,{"children":["$","$L1e",null,{"children":["$","$L1f",null,{"children":["$","$L21",null,{"render":["$","$L22",null,{"href":"/help"}],"children":"Help"}]}]}]}]
+31:T758,M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.40316:["$","main",null,{"className":"flex min-w-0 flex-1 flex-col","children":[["$","header",null,{"className":"p-2 flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear","children":["$","div",null,{"className":"flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6","children":[["$","$L2c",null,{"className":"-ml-1"}],["$","$L2d",null,{"orientation":"vertical","className":"mx-2"}],["$","h1",null,{"className":"select-none text-base font-medium","children":"Essence Tutor"}],["$","div",null,{"className":"ml-auto flex items-center gap-2","children":[["$","$L2e",null,{"data-slot":"button","className":"group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5","aria-label":"Visit our Github","children":["$","a",null,{"href":"https://github.com/conjure-cp/essence-tutor","rel":"essence tutor github","target":"_blank","children":"Report an Issue"}]}],["$","$L2f",null,{"children":[["$","$L30",null,{"render":["$","$L2e",null,{"data-slot":"button","className":"group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-9","aria-label":"Visit our Github","children":["$","a",null,{"href":"https://github.com/conjure-cp/essence-tutor","rel":"essence tutor github","target":"_blank","children":["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 256 250","className":"dark:invert","children":["$","path",null,{"fill":"#161614","d":"$31"}]}]}]}]}],"$L32"]}],"$L33"]}]]}]}],"$L34"]}]
+35:I[46798,["$2","$3","$4"],"TooltipContent"]
+36:I[12933,["$2","$3","$4"],"ModeToggle"]
+37:I[29731,["$2","$3","$4"],"default"]
+38:I[83960,["$2","$3","$4"],"default"]
+32:["$","$L35",null,{"children":["$","p",null,{"children":"Github"}]}]
+33:["$","$L36",null,{}]
+34:["$","$L37",null,{"parallelRouterKey":"children","template":["$","$L38",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]
+1a:true
+18:300
+18:C
+19:0
+17:"$undefined"
