@@ -33,7 +33,8 @@ export default function HomePage() {
 
         <h2 className="font-mono text-6xl font-semibold text-stone-600">Welcome to Essence Tutor</h2>
           <div className="mt-8 mb-8 flex justify-center gap-4">
-            <Link href="/start" className="font-mono rounded-full bg-purple-800 px-20 pt-5 pb-5 text-xl text-white hover:bg-purple-950">
+            <Link href="/?chapter=00-first-steps&lesson=01-introduction" 
+            className="font-mono rounded-full bg-purple-800 px-20 pt-5 pb-5 text-xl text-white hover:bg-purple-950">
             Start New 
             </Link>
             <Link href="/upload" className="font-mono rounded-full bg-purple-800 px-20 pt-5 pb-5 text-xl text-white hover:bg-purple-950">
