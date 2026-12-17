@@ -37,6 +37,12 @@ export async function AppSidebar() {
             <SidebarGroup className="overflow-x-hidden">
                 <SidebarGroupContent> 
                     <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton render={ 
+                                <Link href="/" />}>
+                                    Home
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
                         <Suspense fallback={null}>
                             <ChapterMenu chapters={chapters} />
                         </Suspense>
