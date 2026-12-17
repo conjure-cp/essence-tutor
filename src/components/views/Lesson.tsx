@@ -67,7 +67,8 @@ export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
           <MarkdownPanel
             key={`${currentChapter.slug}/${currentLesson.slug}`}
             value={currentLesson.value}
-            setEditorState={(v) => setModel(model.withModel(v as string))}
+            model={model}
+            setModel={setModel}
             prev={prev}
             next={next}
           />
@@ -83,12 +84,13 @@ export const LessonPanel = ({ className, chapters }: lessonPanelProps) => {
 
 interface markdownProps {
     value: string;
-    setEditorState: Dispatch<SetStateAction<string>>,
+    model: Model,
+    setModel: Dispatch<SetStateAction<Model>>,
     prev?: NavTarget,
     next?: NavTarget,
 }
 
-const MarkdownPanel = ({ value, setEditorState, prev, next }: markdownProps) => {
+const MarkdownPanel = ({ value, model, setModel, prev, next }: markdownProps) => {
     const { resolvedTheme } = useTheme();
     const theme = resolvedTheme === "dark" ? "dark" : "light";
 
@@ -114,13 +116,13 @@ const MarkdownPanel = ({ value, setEditorState, prev, next }: markdownProps) => 
               if (YAML.parse(code).tasks) {
                 try {
                   let taskData: Task[] = YAML.parse(code).tasks;
-                  return <TaskList tasks={taskData} />;
+                  return <TaskList tasks={taskData} model={model} setModel={setModel} />;
                 } catch {
                   console.error(`error occurred while parsing YAML in markdown!`)
                   console.error(code);
                 }
               } else {
-                return <ExamplesPanel theme={theme} state={code} setState={setEditorState} />;
+                return <ExamplesPanel theme={theme} state={code} setState={(v) => setModel(model.withModel(v as string))} />;
               }
             },
             code(props) {

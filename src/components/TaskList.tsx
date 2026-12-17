@@ -5,8 +5,10 @@ import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 import { ChevronUp, CircleCheck, CircleQuestionMark, CircleX } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
-import { useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Spinner } from "./ui/spinner";
+import { Model } from "@/lib/model";
+import { Runner } from "@/lib/runners/abstract";
 
 export enum TaskState {
   UNKNOWN = 0,
@@ -25,15 +27,16 @@ export interface Task {
 
 export interface TaskListProps {
   tasks: Task[],
+  setModel: Dispatch<SetStateAction<Model>>
 }
 
-export function TaskList({ tasks }: TaskListProps) {
+export function TaskList({ tasks, setModel }: TaskListProps) {
   return (
     <Card className="p-0">
       <CardContent className="w-full p-0">
         {
           tasks.map((v, i) => (
-            <TaskListItem task={v} key={i} />
+            <TaskListItem key={i} task={v} setModel={setModel} />
           ))
         }
       </CardContent>
@@ -41,15 +44,25 @@ export function TaskList({ tasks }: TaskListProps) {
   );
 }
 
-function TaskListItem({ task }: { task: Task }) {
-  const [taskState, setTaskState] = useState(task.state || TaskState.UNKNOWN);
+function TaskListItem({ task, solve, setModel }: { task: Task, solve: Dispatch<null>, setModel: Dispatch<SetStateAction<Model>> }) {
+  const [taskState, setTaskState] = useState<TaskState>(task.state ?? TaskState.UNKNOWN);
+
+  const check = async () => {
+    setTaskState(TaskState.WAITING);
+    solve();
+    setTaskState(TaskState.FAILURE);
+  }
+
+  useEffect(() => {
+    console.log(taskState);
+  })
 
   return (
     <Collapsible className="w-full px-4 py-2 not-last:border-b-1">
       <div className="w-full flex justify-between items-center">
         <CollapsibleTrigger className="hover:cursor-pointer flex-grow text-left"><strong className="mr-2">Task {task.number}</strong><span className="hover:underline">{task.title}</span></CollapsibleTrigger>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setTaskState(TaskState.WAITING)}>Check Answer</Button>
+          <Button variant="outline" size="sm" onClick={check}>Check Answer</Button>
           
           {
             taskState == TaskState.COMPLETE ? <CircleCheck color="green" />
