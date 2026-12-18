@@ -27,16 +27,17 @@ export interface Task {
 
 export interface TaskListProps {
   tasks: Task[],
+  model: Model,
   setModel: Dispatch<SetStateAction<Model>>
 }
 
-export function TaskList({ tasks, setModel }: TaskListProps) {
+export function TaskList({ tasks, model, setModel }: TaskListProps) {
   return (
     <Card className="p-0">
       <CardContent className="w-full p-0">
         {
           tasks.map((v, i) => (
-            <TaskListItem key={i} task={v} setModel={setModel} />
+            <TaskListItem key={i} task={v} model={model} setModel={setModel} />
           ))
         }
       </CardContent>
@@ -44,12 +45,12 @@ export function TaskList({ tasks, setModel }: TaskListProps) {
   );
 }
 
-function TaskListItem({ task, solve, setModel }: { task: Task, solve: Dispatch<null>, setModel: Dispatch<SetStateAction<Model>> }) {
+function TaskListItem({ task, model, setModel }: { task: Task, model: Model, setModel: Dispatch<SetStateAction<Model>> }) {
   const [taskState, setTaskState] = useState<TaskState>(task.state ?? TaskState.UNKNOWN);
 
   const check = async () => {
     setTaskState(TaskState.WAITING);
-    solve();
+    setModel(await Runner.solve(model, "minion"));
     setTaskState(TaskState.FAILURE);
   }
 
