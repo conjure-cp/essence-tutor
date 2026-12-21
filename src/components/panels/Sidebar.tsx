@@ -10,15 +10,13 @@ import {
 } from "@/components/ui/sidebar"
 
 import Link from "next/link"
-import { getChapters } from "@/lib/content"
+import type { Chapter } from "@/lib/content"
 import { ChapterMenu } from "./Chapter-Menu"
 import { ChapterSearch } from "./Chapter-Search"
 
 import { Suspense } from "react"
 
-export async function AppSidebar() {
-    const chapters = await getChapters();
-
+export function AppSidebar({ chapters }: { chapters: Chapter[] }) {
     const searchEntries = chapters.flatMap((c) => c.lessons.map((l) => ({
         chapterSlug: c.slug,
         chapterTitle: c.title,
@@ -28,7 +26,7 @@ export async function AppSidebar() {
     })))
     
     return (
-        <Sidebar variant="floating">
+        <Sidebar variant="floating" className="absolute! h-auto!">
             <SidebarHeader>
                 <span className="text-lg font-bold">Essence Tutor</span>
                  <ChapterSearch entries={searchEntries} />
