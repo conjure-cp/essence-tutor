@@ -1,6 +1,6 @@
 "use client";
 
-import {Dispatch, Fragment, ReactNode, SetStateAction, useState} from "react";
+import {Dispatch, Fragment, ReactNode, SetStateAction, useEffect, useState} from "react";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../ui/resizable";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { AASRunner } from "@/lib/runners/aas";
@@ -83,6 +83,14 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
   const [outputState, setOutputState] = useState(initialConsoleContent ?? "");
   const [running, setRunning] = useState(false);
 
+  const [localRunner] = useState(() => new WASMRunner())
+
+  useEffect(() => {
+    if (runnerType !== "oxide" || running) return
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (!connection?.saveData) return localRunner.prepare()
+  }, [localRunner, runnerType, running])
+
   const RUNNER_TYPES = [
     { label: "Local", value: "oxide" },
     { label: "Remote", value: "aas" }
@@ -95,7 +103,7 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
 
     try {
       const model = new Model(editorState, new Map<string, string>());
-      const runner = runnerType === "aas" ? new AASRunner() : new WASMRunner();
+      const runner = runnerType === "aas" ? new AASRunner() : localRunner;
 
       await runner.solve(model, "minion");
       console.log(model);

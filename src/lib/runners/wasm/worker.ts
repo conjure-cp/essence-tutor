@@ -6,6 +6,7 @@ interface EmscriptenFS {
 }
 
 interface WorkerInput {
+    module?: WebAssembly.Module;
     args: string[];
     files: Record<string, string>;
     captureFiles: string[];
@@ -28,10 +29,17 @@ self.onmessage = async ({ data }: MessageEvent<WorkerInput>) => {
 
         const wasmUrl = new URL("./conjure_oxide.wasm", import.meta.url).href;
 
+        const module = data.module;
         // @ts-ignore
         const engine: ConjureEngine = await createConjure({
             // Emscripten option: wait for callMain() instead of running main() on startup.
             noInitialRun: true,
+
+            // Share only compiled code. The runtime and filesystem belong to this run.
+            instantiateWasm: module
+                ? (imports: WebAssembly.Imports, receive: (instance: WebAssembly.Instance) => void) =>
+                    receive(new WebAssembly.Instance(module, imports))
+                : undefined,
 
             // Emscripten option: find the Wasm file beside this worker module.
             locateFile: (name: string) => name.endsWith(".wasm") ? wasmUrl : name,
