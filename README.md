@@ -25,6 +25,18 @@ Install dependencies:
 Start the server:
 `npm run dev`.
 
+`npm run dev` downloads `conjure.mjs` and `conjure_oxide.wasm` from the
+[Conjure Oxide nightly release](https://github.com/conjure-cp/conjure-oxide/releases/tag/nightly)
+if either file is missing or empty. Subsequent starts reuse both files, so
+you can work offline.
+
+Run `npm run update-conjure` to refresh both files. `npm run build` always
+downloads the latest nightly. Downloads require `sh`, `curl` and `unzip`.
+Git ignores both files.
+
+The site builds on pushes to `main` and nightly at 02:00 UTC, two hours
+after the scheduled start of the Conjure Oxide nightly build.
+
 ## Licence
 
 [TODO: add licence]

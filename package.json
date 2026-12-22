@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "sh scripts/fetch-conjure.sh --if-missing && next dev",
+    "update-conjure": "sh scripts/fetch-conjure.sh",
+    "build": "sh scripts/fetch-conjure.sh && next build",
     "start": "next start",
     "lint": "eslint"
   },
