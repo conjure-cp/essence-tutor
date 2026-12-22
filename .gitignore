@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# Downloaded from the Conjure Oxide nightly release
+/src/lib/runners/wasm/conjure.mjs
+/src/lib/runners/wasm/conjure_oxide.wasm
+
 # production
 /build
 
