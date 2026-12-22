@@ -2,7 +2,50 @@ import {Model, ModelState} from "@/lib/model";
 import {Runner} from "@/lib/runners/abstract";
 import {RunOptions, RunResult} from "@/lib/runners/wasm/wasm-interfaces";
 
+function createWorker() {
+    return new Worker(new URL("./wasm/worker.ts", import.meta.url), { type: "module" });
+}
+
+// Share the in-flight download and compiled code across lessons and editor remounts.
+let compiled: Promise<WebAssembly.Module | undefined> | undefined;
+
+function loadModule() {
+    if (typeof globalThis.WebAssembly?.compileStreaming !== "function") return Promise.resolve(undefined);
+    if (!compiled) {
+        const url = new URL("./wasm/conjure_oxide.wasm", import.meta.url);
+        compiled = WebAssembly.compileStreaming(fetch(url)).catch(() => {
+            // Let the worker use the normal Emscripten loader and allow a later retry.
+            compiled = undefined;
+            return undefined;
+        });
+    }
+    return compiled;
+}
+
 export class WASMRunner implements Runner {
+    private prepared?: Worker;
+
+    // Start the worker and compile in parallel. Each solve gets a fresh instance.
+    public prepare() {
+        if (this.prepared) return;
+        let worker: Worker;
+        try {
+            worker = createWorker();
+        } catch {
+            return; // Run will retry and report any error to the user.
+        }
+        this.prepared = worker;
+        void loadModule();
+
+        const discard = () => {
+            if (this.prepared !== worker) return;
+            this.prepared = undefined;
+            worker.terminate();
+        };
+        worker.onerror = discard;
+        return discard;
+    }
+
     public async solve(model: Model, solver?: string, options?: string[]): Promise<void> {
         const args: string[] = ["solve", "/model.essence"];
         const files: {[key: string]: string} = { "/model.essence": model.getModel() };
@@ -74,7 +117,8 @@ export class WASMRunner implements Runner {
                 signal?.addEventListener("abort", cancel, {once: true});
                 timer = setTimeout(() => finish(new DOMException(`Run exceeded ${timeoutMs} ms.`, "TimeoutError")), timeoutMs);
 
-                worker = new Worker(new URL("./wasm/worker.ts", import.meta.url), { type: "module" });
+                worker = this.prepared ?? createWorker();
+                this.prepared = undefined;
                 worker.onmessage = ({ data }: any) => {
                     if (finished) return;
 
@@ -90,7 +134,9 @@ export class WASMRunner implements Runner {
 
                 worker.onerror = (error: { message: any; }) => finish(new Error(`Could not load or run worker.mjs. Check that the complete Wasm package is being served: ${error.message}`));
                 worker.onmessageerror = () => finish(new Error("Could not read a message from the CLI worker."));
-                worker.postMessage({ args, files, captureFiles });
+                loadModule().then(module => {
+                    if (!finished) worker.postMessage({ args, files, captureFiles, module });
+                }).catch(finish);
             }
             catch (e) {
                 finish(e);
