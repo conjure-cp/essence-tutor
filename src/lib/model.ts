@@ -33,7 +33,9 @@ export class Model {
   }
 
   getParameterJSONString(): string {
-    // The remote runner still sends an empty JSON object.
+    // conjure-aas expects JSON, so we leave out the parameters for now.
+    // We should add support for Essence .param files to conjure-aas
+    // instead of parsing them here and converting them to JSON.
     return "{}";
   }
 
