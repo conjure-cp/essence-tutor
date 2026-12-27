@@ -10,16 +10,16 @@ export class Model {
   private state: ModelState;
 
   private model: string;
-  private parameters: Map<string, string>;
+  private parameters: string;
 
   private solutions: object[] | undefined;
   private error: string | undefined;
 
-  constructor(model: string, parameters: Map<string, string>) {
+  constructor(model: string, parameters: string) {
     this.state = ModelState.Unsolved;
 
     this.model = model;
-    this.parameters = parameters;
+    this.parameters = parameters.trim() ? parameters : "";
   }
 
   // accessors
@@ -33,15 +33,14 @@ export class Model {
   }
 
   getParameterJSONString(): string {
-    return JSON.stringify(this.parameters);
+    // conjure-aas expects JSON, so we leave out the parameters for now.
+    // We should add support for Essence .param files to conjure-aas
+    // instead of parsing them here and converting them to JSON.
+    return "{}";
   }
 
   getParameterEssenceString(): string {
-    let result = "";
-    this.parameters.forEach((k: string, v: string) => {
-      result += `letting ${k} be ${v}\n`;
-    });
-    return result;
+    return this.parameters;
   }
 
   getSolutionCount(): number | undefined {
@@ -65,14 +64,6 @@ export class Model {
 
   setState(state: ModelState) {
     this.state = state;
-  }
-
-  setParameter(k: string, v: string) {
-    this.parameters.set(k, v);
-  }
-
-  deleteParameter(k: string) {
-    this.parameters.delete(k);
   }
 
   setSolutions(sols: Map<string, string>[] | undefined) {

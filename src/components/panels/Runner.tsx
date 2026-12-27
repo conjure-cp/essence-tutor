@@ -102,7 +102,7 @@ export const RunnerPanel = ({ editorState, setEditorState, initialConsoleContent
     setOutputState(""); // clear the old result so the spinner isn't sitting over it
 
     try {
-      const model = new Model(editorState, new Map<string, string>());
+      const model = new Model(editorState, paramsState);
       const runner = runnerType === "aas" ? new AASRunner() : localRunner;
 
       await runner.solve(model, "minion");
